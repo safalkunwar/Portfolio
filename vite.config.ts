@@ -17,5 +17,6 @@ export default defineConfig({
     outDir: 'dist/public',
     emptyOutDir: true,
   },
-  base: '/Portfolio/',
+  // The custom domain serves the site from the domain root.
+  base: '/',
 });
