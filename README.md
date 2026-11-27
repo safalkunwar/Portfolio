@@ -1,6 +1,6 @@
 # Safal Kunwar — Portfolio
 
-A responsive portfolio for Safal Kunwar, built with React, TypeScript, Vite, and Framer Motion. It brings together selected projects, a practical perspective on AI, a compact toolkit, and a short career and learning timeline.
+A responsive portfolio built with React, TypeScript, Vite, and a small amount of Framer Motion. The page presents Safal’s education, teaching and research experience, selected software projects, and technologies drawn from public project repositories.
 
 ## Run locally
 
@@ -9,12 +9,12 @@ npm ci
 npm run dev
 ```
 
-Create a production build with `npm run build`. The static site is written to `dist/public`.
+Check types with `npm run check` and create a production build with `npm run build`. The site output is written to `dist/public`.
 
 ## Publish
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages whenever `main` is updated. The repository includes a `CNAME` file for `safal9.com.np`.
+The GitHub Actions workflow in `.github/workflows/deploy.yml` publishes the site to GitHub Pages when `main` is updated. The existing `CNAME` file sets the custom domain to `safal9.com.np`.
 
-## Content
+## Update portfolio content
 
-Project links point to their source repositories under [safalkunwar](https://github.com/safalkunwar). Update the project summaries, technology tags, and timeline in `client/src/pages/Home.tsx` as the work evolves.
+Edit `client/src/content/portfolio.ts` to update the profile, experience, project links, and skill groups. Check `CONTENT-TO-COMPLETE.md` before adding missing education dates, internship details, research documents, or optional contact material. Do not add unsupported dates, qualifications, numbers, or achievements.
