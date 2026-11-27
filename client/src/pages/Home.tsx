@@ -2,6 +2,51 @@ import { useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const github = 'https://github.com/safalkunwar';
+
+const skillGroups = [
+  {
+    id: 'frontend',
+    label: 'Frontend',
+    note: 'Interfaces, responsive layouts, and motion on the web.',
+    glyph: '01',
+    skills: [
+      ['React', 'R'], ['Next.js', 'N'], ['TypeScript', 'TS'],
+      ['Tailwind CSS', 'TW'], ['Framer Motion', 'FM'], ['Three.js', '3D'],
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Backend',
+    note: 'APIs, data stores, and the connective tissue behind products.',
+    glyph: '02',
+    skills: [
+      ['Node.js', 'JS'], ['Express', 'EX'], ['Firebase', 'FB'],
+      ['MongoDB', 'DB'], ['PostgreSQL', 'PG'], ['REST APIs', 'API'],
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI & ML',
+    note: 'Language, evaluation, and analytics—applied where they help.',
+    glyph: '03',
+    skills: [
+      ['Machine Learning', 'ML'], ['NLP', 'NLP'], ['Data Analysis', '∑'],
+      ['Python', 'Py'], ['TensorFlow', 'TF'], ['OpenAI', 'AI'],
+    ],
+  },
+  {
+    id: 'devops',
+    label: 'DevOps',
+    note: 'Version control, deployment, containers, and build tooling.',
+    glyph: '04',
+    skills: [
+      ['Git', 'G'], ['Docker', 'DK'], ['AWS', 'AWS'],
+      ['GitHub Actions', 'GH'], ['Webpack', 'WP'], ['Vite', 'VT'],
+    ],
+  },
+];
+
+const moreTools = ['GraphQL', 'Redis', 'Kubernetes', 'Linux', 'Jest', 'Prisma', 'tRPC', 'Socket.io'];
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 18 18" className="arrow-icon">
@@ -142,6 +187,8 @@ function ProjectArtwork({ project }: { project: Project }) {
 export default function Home() {
   const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSkillGroup, setActiveSkillGroup] = useState(skillGroups[0].id);
+  const activeSkills = skillGroups.find((group) => group.id === activeSkillGroup) ?? skillGroups[0];
   return (
     <div className="portfolio-shell">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -215,19 +262,35 @@ export default function Home() {
           <a className="all-work-link" href={`${github}?tab=repositories`} target="_blank" rel="noreferrer">There’s more where that came from <Arrow diagonal /></a>
         </section>
 
-        <section className="toolkit-section section-wrap" id="toolkit">
-          <Reveal className="toolkit-heading"><p className="eyebrow">A TOOLKIT THAT FOLLOWS THE QUESTION</p><h2>Tools are useful.<br /><em>Good judgment is better.</em></h2></Reveal>
-          <div className="toolkit-grid">
-            <Reveal className="toolkit-card"><span className="toolkit-number">A / WEB</span><h3>Interfaces</h3><div className="tag-list"><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Vite</span><span>Framer Motion</span></div></Reveal>
-            <Reveal className="toolkit-card" delay={0.08}><span className="toolkit-number">B / SYSTEMS</span><h3>Useful connections</h3><div className="tag-list"><span>Firebase</span><span>GPS</span><span>Real-time data</span><span>Workflow design</span></div></Reveal>
-            <Reveal className="toolkit-card" delay={0.16}><span className="toolkit-number">C / AI</span><h3>Human-led experiments</h3><div className="tag-list"><span>Language tools</span><span>Scoring & feedback</span><span>NLP exploration</span><span>AI-assisted workflows</span></div></Reveal>
+        <section className="skills-section" id="toolkit">
+          <div className="skills-inner section-wrap">
+            <Reveal className="skills-intro">
+              <p className="eyebrow eyebrow-light">02 / SKILLS & TECHNOLOGIES</p>
+              <div className="skills-intro-row"><h2>A practical<br />toolkit<span>.</span></h2><p>Different problems call for different tools. Explore the stack by area—no rankings, just the technologies in my GitHub portfolio.</p></div>
+            </Reveal>
+            <Reveal className="skills-terminal" delay={0.08}>
+              <div className="terminal-topbar"><div className="terminal-lights"><i /><i /><i /></div><span className="terminal-title">SAFAL / STACK INDEX</span><span className="terminal-status"><i /> ONLINE</span></div>
+              <div className="terminal-body">
+                <aside className="skill-sidebar" aria-label="Filter technologies by area">
+                  <p className="terminal-command"><span>~/</span> skills --list</p>
+                  <div className="skill-filters">{skillGroups.map((group) => <button className={`skill-filter${activeSkillGroup === group.id ? ' is-active' : ''}`} type="button" key={group.id} aria-pressed={activeSkillGroup === group.id} onClick={() => setActiveSkillGroup(group.id)}><span className="filter-index">{group.glyph}</span><span>{group.label}</span><span className="filter-count">06</span></button>)}</div>
+                  <div className="sidebar-status"><span className="sidebar-status-dot" /> INDEXED FROM THE TOOLKIT<br />USED ACROSS WEB & AI PROJECTS</div>
+                </aside>
+                <div className="skill-output" aria-live="polite">
+                  <div className="output-heading"><div><span className="output-path">~/skills/{activeSkills.id}</span><h3>{activeSkills.label}<span className="cursor">_</span></h3><p>{activeSkills.note}</p></div><span className="output-page">{activeSkills.glyph} <i>/</i> 04</span></div>
+                  <div className="technology-grid">{activeSkills.skills.map(([name, mark], index) => <div className="technology-tile" key={name} style={{ transitionDelay: `${index * 35}ms` }}><span className="technology-mark">{mark}</span><span className="technology-name">{name}</span><i className="technology-dot" /></div>)}</div>
+                  <details className="more-tools"><summary>More tools in the wider stack <span>+ EXPAND</span></summary><div className="more-tool-list">{moreTools.map((tool) => <span key={tool}>{tool}</span>)}</div></details>
+                </div>
+              </div>
+              <div className="terminal-bottombar"><span>24 CORE TECHNOLOGIES <i>·</i> 4 AREAS</span><span>TOOLS ARE A MEANS, NOT THE MEASURE.</span></div>
+            </Reveal>
           </div>
         </section>
 
         <section className="approach-section" id="approach">
           <div className="approach-inner section-wrap">
             <Reveal className="approach-intro">
-              <p className="eyebrow eyebrow-light">02 / A PRACTICAL TAKE ON AI</p>
+              <p className="eyebrow eyebrow-light">03 / A PRACTICAL TAKE ON AI</p>
               <h2>Let the tools<br />be smart.<br /><em>Keep the work<br />human.</em></h2>
               <p>AI is interesting when it gives people more room to think, make, and solve real problems. The goal isn’t to automate the point of view; it’s to spend more time on it.</p>
               <a className="text-link text-link-light" href={github} target="_blank" rel="noreferrer">Follow what I’m exploring <Arrow diagonal /></a>
@@ -244,7 +307,7 @@ export default function Home() {
 
         <section className="journey-section section-wrap" id="journey">
           <Reveal className="section-head journey-head">
-            <div><p className="eyebrow">03 / A FEW STOPS ALONG THE WAY</p><h2>Different paths.<br /><em>Shared curiosity.</em></h2></div>
+            <div><p className="eyebrow">04 / A FEW STOPS ALONG THE WAY</p><h2>Different paths.<br /><em>Shared curiosity.</em></h2></div>
             <p className="section-intro">Teaching, engineering, entrepreneurship, and AI have all shaped how I think about building useful things.</p>
           </Reveal>
           <div className="journey-grid">
@@ -256,7 +319,7 @@ export default function Home() {
         </section>
 
         <section className="about-section section-wrap" id="about">
-          <Reveal className="about-label"><p className="eyebrow">04 / THE PERSON BEHIND THE PIXELS</p><span className="about-star">✳</span></Reveal>
+          <Reveal className="about-label"><p className="eyebrow">05 / THE PERSON BEHIND THE PIXELS</p><span className="about-star">✳</span></Reveal>
           <Reveal className="about-main" delay={0.06}>
             <h2>Curiosity is a<br />pretty good<br /><em>starting point.</em></h2>
             <div className="about-copy"><p className="about-lede">I’m Safal Kunwar—a full-stack developer and creative problem solver.</p><p>I like figuring out how things work, turning tangled ideas into clear interfaces, and learning by making. Right now, I’m especially curious about how AI can help people do thoughtful work without losing the human touch.</p><div className="about-tools"><span className="tools-label">CURRENT TOOLKIT</span><div className="tag-list"><span>React</span><span>TypeScript</span><span>Vite</span><span>Framer Motion</span></div></div></div>
@@ -265,7 +328,7 @@ export default function Home() {
 
         <section className="contact-section section-wrap" id="contact">
           <Reveal className="contact-card">
-            <div><p className="eyebrow eyebrow-light">05 / YOUR TURN</p><h2>Got a good<br /><em>question?</em></h2><p>Have an idea, a project, or just want to talk about making things? I’m one GitHub message away.</p><a className="button button-lime" href={`${github}?tab=repositories`} target="_blank" rel="noreferrer">Say hello on GitHub <Arrow diagonal /></a></div>
+            <div><p className="eyebrow eyebrow-light">06 / YOUR TURN</p><h2>Got a good<br /><em>question?</em></h2><p>Have an idea, a project, or just want to talk about making things? I’m one GitHub message away.</p><a className="button button-lime" href={`${github}?tab=repositories`} target="_blank" rel="noreferrer">Say hello on GitHub <Arrow diagonal /></a></div>
             <div className="contact-art" aria-hidden="true"><div className="contact-ring ring-one" /><div className="contact-ring ring-two" /><div className="contact-core">s<span>·</span>9</div><span className="contact-spark">✳</span><span className="contact-art-caption">MAKE SOMETHING<br />THAT MATTERS</span></div>
           </Reveal>
         </section>
