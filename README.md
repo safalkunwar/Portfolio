@@ -1,41 +1,20 @@
-# Safal Kunwar - Developer Portfolio
+# Safal Kunwar — Portfolio
 
-A modern, interactive portfolio website showcasing projects, skills, and experience. Built with cutting-edge web technologies for optimal performance and user experience.
+A responsive portfolio for Safal Kunwar, built with React, TypeScript, Vite, and Framer Motion. It brings together selected projects, a practical perspective on AI, a compact toolkit, and a short career and learning timeline.
 
-## ✨ Features
+## Run locally
 
-- **Responsive Design** - Mobile-first approach with seamless experience across all devices
-- **Modern UI** - Built with React 19, Tailwind CSS 4, and shadcn/ui components
-- **Smooth Animations** - Framer Motion for elegant transitions and interactions
-- **Dark/Light Theme** - Theme switching capability for user preference
-- **Fast Performance** - Vite for rapid development and optimized production builds
-- **Accessible** - WCAG compliant with focus on keyboard navigation and screen readers
+```sh
+npm ci
+npm run dev
+```
 
-## 🛠️ Tech Stack
+Create a production build with `npm run build`. The static site is written to `dist/public`.
 
-### Frontend
-- **React 19** - Modern UI library
-- **TypeScript** - Type-safe development
-- **Tailwind CSS 4** - Utility-first styling
-- **shadcn/ui** - High-quality UI components
-- **Framer Motion** - Advanced animations
-- **Wouter** - Client-side routing
+## Publish
 
-### Development
-- **Vite** - Lightning-fast build tool
-- **Vitest** - Unit testing framework
-- **Prettier** - Code formatting
-- **ESBuild** - Fast bundler
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages whenever `main` is updated. The repository includes a `CNAME` file for `safal9.com.np`.
 
-### Utilities
-- **Lucide React** - Beautiful icon library
-- **React Hook Form** - Efficient form handling
-- **Zod** - TypeScript-first schema validation
-- **Recharts** - Data visualization
-- **Sonner** - Toast notifications
+## Content
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ 
-- pnpm 10.4.1+
+Project links point to their source repositories under [safalkunwar](https://github.com/safalkunwar). Update the project summaries, technology tags, and timeline in `client/src/pages/Home.tsx` as the work evolves.
