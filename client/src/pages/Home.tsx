@@ -1,11 +1,20 @@
 import { useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { profile } from '../content/portfolio';
+import SkillsMapLoader from '../components/SkillsMapLoader';
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 18 18" className="arrow-icon">
       {diagonal ? <path d="M4 14 14 4M5 4h9v9" /> : <path d="M3 9h11m-4-4 4 4-4 4" />}
+    </svg>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 18 18" className="arrow-icon">
+      <path d="M9 3v8m0 0 3-3m-3 3-3-3M4 14h10" />
     </svg>
   );
 }
@@ -28,6 +37,7 @@ export default function Home() {
     ['Research', '#research'],
     ['Work', '#work'],
     ['Skills', '#skills'],
+    ['Credentials', '#credentials'],
   ];
 
   return (
@@ -94,8 +104,8 @@ export default function Home() {
               <a className="button button-primary" href="#work">
                 Explore my work <Arrow />
               </a>
-              <a className="button button-secondary" href="#contact">
-                Contact me <Arrow diagonal />
+              <a className="button button-secondary" href="/cv/safal-kunwar-cv.pdf" download>
+                Download CV <DownloadIcon />
               </a>
             </div>
           </motion.div>
@@ -316,28 +326,84 @@ export default function Home() {
                 areas I’ve explored, not proficiency scores.
               </p>
             </div>
-            <div className="skills-grid">
-              {profile.skills.map((group, index) => (
-                <article className="skill-group" key={group.category}>
-                  <span className="skill-index">0{index + 1}</span>
-                  <div>
-                    <h3>{group.category}</h3>
-                    <p className="skill-note">{group.note}</p>
-                    <ul>
-                      {group.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
+            <div className="skills-layout">
+              <div className="skills-map-column">
+                <div className="skills-map-heading">
+                  <span>INTERACTIVE TECHNOLOGY MAP</span>
+                  <span>DRAG TO ROTATE</span>
+                </div>
+                <SkillsMapLoader reducedMotion={Boolean(reduceMotion)} />
+                <p className="skills-map-note">Core technologies found across the selected project repositories.</p>
+              </div>
+              <div className="skills-grid">
+                {profile.skills.map((group, index) => (
+                  <article className="skill-group" key={group.category}>
+                    <span className="skill-index">0{index + 1}</span>
+                    <div>
+                      <h3>{group.category}</h3>
+                      <p className="skill-note">{group.note}</p>
+                      <ul>
+                        {group.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="contact-section section-wrap" id="contact">
+        <section className="credentials-section section-wrap" id="credentials">
           <div className="section-kicker">
             <span>06</span>
+            <span>CERTIFICATES & ATHLETICS</span>
+          </div>
+          <div className="credentials-layout">
+            <div className="credentials-heading">
+              <h2>
+                Learning in class.<br />
+                <em>Competing on track.</em>
+              </h2>
+              <p>Training and athletics are part of how I keep learning, teaching, and working toward a goal.</p>
+            </div>
+            <div className="certificate-list">
+              {profile.certifications.map((certificate, index) => (
+                <article className="certificate-item" key={certificate.title}>
+                  <span className="certificate-index">0{index + 1}</span>
+                  <div>
+                    <h3>{certificate.title}</h3>
+                    <p>
+                      {certificate.issuer}
+                      {certificate.date ? ` · ${certificate.date}` : ''}
+                    </p>
+                  </div>
+                  {certificate.verificationUrl ? (
+                    <ExternalLink href={certificate.verificationUrl}>View certificate</ExternalLink>
+                  ) : (
+                    <span className="certificate-type">Workshop certificate</span>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+          <article className="athletics-strip">
+            <div className="athletics-number" aria-hidden="true">400<span>/</span>800</div>
+            <div className="athletics-copy">
+              <span>ATHLETICS</span>
+              <h3>{profile.athletics.title}</h3>
+              <p>{profile.athletics.description}</p>
+            </div>
+            <div className="athletics-events" aria-label="Race events">
+              {profile.athletics.events.map((event) => <span key={event}>{event}</span>)}
+            </div>
+          </article>
+        </section>
+
+        <section className="contact-section section-wrap" id="contact">
+          <div className="section-kicker">
+            <span>07</span>
             <span>CONTACT</span>
           </div>
           <div className="contact-content">

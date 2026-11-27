@@ -39,6 +39,26 @@ export const profile = {
       'A critical exploration of trust in AI-assisted medical diagnosis, including reliability, limitations, and the evidence people need before relying on an AI system.',
     themes: ['Trust', 'Reliability', 'Limitations'],
   },
+  certifications: [
+    {
+      title: 'IDP IELTS Train the Trainer Workshop',
+      issuer: 'IDP IELTS',
+      date: undefined,
+      verificationUrl: undefined,
+    },
+    {
+      title: 'Manus Advanced Certificate',
+      issuer: 'Manus Academy',
+      date: 'May 3, 2026',
+      verificationUrl:
+        'https://academy.manus.im/certificate/manus-advanced-certificate-f7479f52-930e-4192-8798-7079f3a2604d',
+    },
+  ],
+  athletics: {
+    title: 'University athletics',
+    description: 'Position holder in university-level 400 m and 800 m races.',
+    events: ['400 m', '800 m'],
+  },
   selectedProjects: [
     {
       name: 'SATHI',
@@ -132,6 +152,7 @@ export const contentToConfirm = [
   'Institution names and attendance/graduation dates for BIT and Civil Engineering.',
   'Xten internship dates, title, and public-safe description of responsibilities.',
   'Research review PDF or publication URL, if one is ready to share.',
-  'CV PDF, professional email, and a genuine portrait photo (optional).',
-  'Specific athletics medals, event dates, and competition names, if they should appear.',
+  'A public scan or verification link for the IDP IELTS Train the Trainer certificate, if available.',
+  'The university, specific position, and event year for the 400 m and 800 m placements.',
+  'A professional email and genuine portrait photo, if they should appear publicly.',
 ];
