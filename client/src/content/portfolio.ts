@@ -45,6 +45,18 @@ export const profile = {
       issuer: 'IDP IELTS',
       date: undefined,
       verificationUrl: undefined,
+      type: 'Workshop certificate',
+      imageUrl: '/images/portfolio/idp-trainer-workshop.jpg',
+      imageAlt: 'Safal at the IDP IELTS Train the Trainer Workshop with his certificate.',
+    },
+    {
+      title: 'UK Knowledge Trained Counsellor',
+      issuer: 'British Council · UK Agent Quality Framework',
+      date: undefined,
+      verificationUrl: undefined,
+      type: 'Training credential',
+      imageUrl: '/images/portfolio/uk-knowledge-counsellor.png',
+      imageAlt: 'British Council and UK Agent Quality Framework badge for a UK knowledge trained counsellor.',
     },
     {
       title: 'Manus Advanced Certificate',
@@ -52,6 +64,23 @@ export const profile = {
       date: 'May 3, 2026',
       verificationUrl:
         'https://academy.manus.im/certificate/manus-advanced-certificate-f7479f52-930e-4192-8798-7079f3a2604d',
+      type: 'Verified certificate',
+      imageUrl: undefined,
+      imageAlt: undefined,
+    },
+  ],
+  highlights: [
+    {
+      title: 'Certificate presentation',
+      label: 'Recognition',
+      imageUrl: '/images/portfolio/certificate-presentation.jpg',
+      imageAlt: 'Safal receiving a certificate at an event.',
+    },
+    {
+      title: 'Unlocking Hackathons: Preparation, Participation & AI Insights',
+      label: 'Speaker',
+      imageUrl: '/images/portfolio/hackathon-talk.jpg',
+      imageAlt: 'Safal speaking at an event about hackathon preparation, participation, and AI insights.',
     },
   ],
   athletics: {

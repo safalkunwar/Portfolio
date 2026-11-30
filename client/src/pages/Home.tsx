@@ -37,7 +37,7 @@ export default function Home() {
     ['Research', '#research'],
     ['Work', '#work'],
     ['Skills', '#skills'],
-    ['Credentials', '#credentials'],
+    ['Highlights', '#credentials'],
   ];
 
   return (
@@ -107,6 +107,9 @@ export default function Home() {
               <a className="button button-secondary" href="/cv/safal-kunwar-cv.pdf" download>
                 Download CV <DownloadIcon />
               </a>
+              <a className="hero-contact-link" href="#contact">
+                Contact me <Arrow diagonal />
+              </a>
             </div>
           </motion.div>
 
@@ -118,13 +121,17 @@ export default function Home() {
             transition={{ duration: reduceMotion ? 0 : 0.55, delay: 0.08, ease: 'easeOut' }}
           >
             <div className="hero-note-top">
-              <span>PROFILE / 01</span>
+              <span>FIELD NOTE / 01</span>
               <span>SAFAL KUNWAR</span>
             </div>
-            <div className="hero-monogram" aria-hidden="true">
-              <span>S</span>
-              <i>K</i>
-              <b />
+            <div className="hero-portrait-wrap">
+              <img
+                className="hero-portrait"
+                src="/images/portfolio/event-speaker.jpg"
+                alt="Safal speaking at a technology event."
+                fetchPriority="high"
+              />
+              <span className="hero-photo-caption">RESEARCH · TEACHING · TECHNOLOGY</span>
             </div>
             <div className="hero-note-bottom">
               <p>
@@ -317,13 +324,13 @@ export default function Home() {
             </div>
             <div className="section-heading-row skills-heading">
               <h2>
-                A toolkit for
+                Skills &
                 <br />
-                <em>making useful things.</em>
+                <em>Technologies.</em>
               </h2>
               <p>
-                Grouped around technologies present in my projects and research. The list shows
-                areas I’ve explored, not proficiency scores.
+                A comprehensive toolkit of modern technologies — built and battle-tested in
+                production.
               </p>
             </div>
             <div className="skills-layout">
@@ -358,21 +365,31 @@ export default function Home() {
         <section className="credentials-section section-wrap" id="credentials">
           <div className="section-kicker">
             <span>06</span>
-            <span>CERTIFICATES & ATHLETICS</span>
+            <span>CERTIFICATES & ACHIEVEMENTS</span>
           </div>
           <div className="credentials-layout">
             <div className="credentials-heading">
               <h2>
-                Learning in class.<br />
-                <em>Competing on track.</em>
+                Learning, sharing,<br />
+                <em>showing up.</em>
               </h2>
-              <p>Training and athletics are part of how I keep learning, teaching, and working toward a goal.</p>
+              <p>Training, speaking, and athletics each give me a different way to learn and contribute.</p>
             </div>
             <div className="certificate-list">
               {profile.certifications.map((certificate, index) => (
                 <article className="certificate-item" key={certificate.title}>
-                  <span className="certificate-index">0{index + 1}</span>
-                  <div>
+                  {certificate.imageUrl ? (
+                    <img
+                      className="certificate-image"
+                      src={certificate.imageUrl}
+                      alt={certificate.imageAlt ?? ''}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className="certificate-mark" aria-hidden="true">M</span>
+                  )}
+                  <div className="certificate-copy">
+                    <span className="certificate-label">0{index + 1} / CREDENTIAL</span>
                     <h3>{certificate.title}</h3>
                     <p>
                       {certificate.issuer}
@@ -382,11 +399,22 @@ export default function Home() {
                   {certificate.verificationUrl ? (
                     <ExternalLink href={certificate.verificationUrl}>View certificate</ExternalLink>
                   ) : (
-                    <span className="certificate-type">Workshop certificate</span>
+                    <span className="certificate-type">{certificate.type}</span>
                   )}
                 </article>
               ))}
             </div>
+          </div>
+          <div className="achievement-gallery" aria-label="Selected achievements and speaking events">
+            {profile.highlights.map((highlight, index) => (
+              <article className="achievement-card" key={highlight.title}>
+                <div className="achievement-image-wrap">
+                  <img src={highlight.imageUrl} alt={highlight.imageAlt} loading="lazy" />
+                  <span className="achievement-index">0{index + 1} / {highlight.label}</span>
+                </div>
+                <h3>{highlight.title}</h3>
+              </article>
+            ))}
           </div>
           <article className="athletics-strip">
             <div className="athletics-number" aria-hidden="true">400<span>/</span>800</div>

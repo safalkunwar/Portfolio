@@ -50,7 +50,7 @@ function SkillOrb({ node, reducedMotion }: { node: SkillNode; reducedMotion: boo
         <sphereGeometry args={[0.17, 18, 18]} />
         <meshBasicMaterial color={node.color} transparent opacity={0.075} />
       </mesh>
-      <Html center distanceFactor={7.4} position={[0, -0.22, 0]}>
+      <Html center distanceFactor={5} position={[0, -0.22, 0]}>
         <span className="skill-map-label">{node.label}</span>
       </Html>
     </group>
@@ -100,7 +100,7 @@ function SkillNetwork({ reducedMotion }: { reducedMotion: boolean }) {
 export default function Skills3DScene({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <Canvas
-      camera={{ position: [0, 0, 6.6], fov: 48 }}
+      camera={{ position: [0, 0, 5.8], fov: 48 }}
       dpr={[1, 1.35]}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       fallback={<div className="skill-map-fallback">The skill groups beside this map list every technology.</div>}
