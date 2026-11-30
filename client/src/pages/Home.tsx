@@ -27,6 +27,34 @@ function Cloud({ className = '' }: { className?: string }) {
   );
 }
 
+function Reveal({
+  children,
+  className,
+  delay = 0,
+  reducedMotion,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  reducedMotion: boolean;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{
+        duration: reducedMotion ? 0 : 0.58,
+        delay: reducedMotion ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function ProjectArtwork({ index, name }: { index: number; name: string }) {
   return (
     <div className={`project-artwork project-artwork-${index + 1}`} aria-hidden="true">
@@ -133,7 +161,7 @@ export default function Home() {
             className="hero-copy"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
+            transition={{ duration: reduceMotion ? 0 : 0.62, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="eyebrow"><span className="eyebrow-rule" /> HELLO, I’M SAFAL</p>
             <h1 id="hero-title">Safal <em>Kunwar</em></h1>
@@ -160,7 +188,7 @@ export default function Home() {
             aria-label="Portrait and profile highlights"
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.55, delay: 0.08, ease: 'easeOut' }}
+            transition={{ duration: reduceMotion ? 0 : 0.66, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <Cloud className="hero-cloud hero-cloud-back" />
             <Cloud className="hero-cloud hero-cloud-front" />
@@ -183,11 +211,21 @@ export default function Home() {
               [String(profile.athletics.events.length).padStart(2, '0'), 'Race distances'],
               ['~2 yrs', 'Teaching experience'],
             ].map((item, index) => (
-              <article className="hero-stat" key={item[1]}>
+              <motion.article
+                className="hero-stat"
+                key={item[1]}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.48,
+                  delay: reduceMotion ? 0 : 0.28 + index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
                 <strong>{item[0]}</strong>
                 <span>{item[1]}</span>
                 <i>0{index + 1}</i>
-              </article>
+              </motion.article>
             ))}
           </div>
         </section>
@@ -197,6 +235,7 @@ export default function Home() {
             <span>01</span>
             <span>ABOUT</span>
           </div>
+          <Reveal className="intro-reveal" reducedMotion={Boolean(reduceMotion)}>
           <div className="intro-content">
             <div className="about-photo-stack">
               <img src="/images/portfolio/hackathon-talk.jpg" alt="Safal speaking at a hackathon event." loading="lazy" />
@@ -221,14 +260,17 @@ export default function Home() {
               </p>
             </div>
           </div>
+          </Reveal>
           <div className="education-row">
             {profile.education.map((item, index) => (
-              <article className="education-item" key={item.title}>
+              <Reveal className="education-reveal" key={item.title} delay={index * 0.08} reducedMotion={Boolean(reduceMotion)}>
+              <article className="education-item">
                 <span className="education-index">0{index + 1} / EDUCATION</span>
                 <h3>{item.title}</h3>
                 <p>{item.qualification}</p>
                 <span className="education-status">{item.status}</span>
               </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -251,7 +293,8 @@ export default function Home() {
           </div>
           <div className="experience-list">
             {profile.experience.map((item, index) => (
-              <article className="experience-item" key={item.title}>
+              <Reveal className="experience-reveal" key={item.title} delay={index * 0.07} reducedMotion={Boolean(reduceMotion)}>
+              <article className="experience-item">
                 <span className="experience-number">0{index + 1}</span>
                 <div className="experience-main">
                   <p className="experience-context">{item.context}</p>
@@ -260,6 +303,7 @@ export default function Home() {
                 <p className="experience-description">{item.description}</p>
                 {item.duration && <span className="experience-duration">{item.duration}</span>}
               </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -270,6 +314,7 @@ export default function Home() {
               <span>03</span>
               <span>RESEARCH NOTE</span>
             </div>
+            <Reveal className="research-reveal" reducedMotion={Boolean(reduceMotion)}>
             <div className="research-layout">
               <div className="research-title-block">
                 <p className="eyebrow eyebrow-light">INDEPENDENT NARRATIVE LITERATURE REVIEW</p>
@@ -291,6 +336,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -312,7 +358,8 @@ export default function Home() {
           </div>
           <div className="project-grid">
             {profile.selectedProjects.map((project, index) => (
-              <article className="project-card" key={project.name}>
+              <Reveal className="project-reveal" key={project.name} delay={index * 0.075} reducedMotion={Boolean(reduceMotion)}>
+              <article className="project-card">
                 <ProjectArtwork index={index} name={project.name} />
                 <div className="project-copy">
                   <p className="project-category">{project.category}</p>
@@ -329,6 +376,7 @@ export default function Home() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
           <div className="additional-work">
@@ -368,6 +416,7 @@ export default function Home() {
                 production.
               </p>
             </div>
+            <Reveal className="skills-reveal" reducedMotion={Boolean(reduceMotion)}>
             <div className="skills-layout">
               <div className="skills-map-column">
                 <div className="skills-map-heading">
@@ -379,7 +428,8 @@ export default function Home() {
               </div>
               <div className="skills-grid">
                 {profile.skills.map((group, index) => (
-                  <article className="skill-group" key={group.category}>
+                  <Reveal className="skill-reveal" key={group.category} delay={index * 0.055} reducedMotion={Boolean(reduceMotion)}>
+                  <article className="skill-group">
                     <span className="skill-index">0{index + 1}</span>
                     <div>
                       <h3>{group.category}</h3>
@@ -391,9 +441,11 @@ export default function Home() {
                       </ul>
                     </div>
                   </article>
+                  </Reveal>
                 ))}
               </div>
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -402,6 +454,7 @@ export default function Home() {
             <span>06</span>
             <span>CERTIFICATES & ACHIEVEMENTS</span>
           </div>
+          <Reveal className="credentials-reveal" reducedMotion={Boolean(reduceMotion)}>
           <div className="credentials-layout">
             <div className="credentials-heading">
               <h2>
@@ -412,7 +465,8 @@ export default function Home() {
             </div>
             <div className="certificate-list">
               {profile.certifications.map((certificate, index) => (
-                <article className="certificate-item" key={certificate.title}>
+                <Reveal className="certificate-reveal" key={certificate.title} delay={index * 0.06} reducedMotion={Boolean(reduceMotion)}>
+                <article className="certificate-item">
                   {certificate.imageUrl ? (
                     <img
                       className="certificate-image"
@@ -437,20 +491,25 @@ export default function Home() {
                     <span className="certificate-type">{certificate.type}</span>
                   )}
                 </article>
+                </Reveal>
               ))}
             </div>
           </div>
+          </Reveal>
           <div className="achievement-gallery" aria-label="Selected achievements and speaking events">
             {profile.highlights.map((highlight, index) => (
-              <article className="achievement-card" key={highlight.title}>
+              <Reveal className="achievement-reveal" key={highlight.title} delay={index * 0.08} reducedMotion={Boolean(reduceMotion)}>
+              <article className="achievement-card">
                 <div className="achievement-image-wrap">
                   <img src={highlight.imageUrl} alt={highlight.imageAlt} loading="lazy" />
                   <span className="achievement-index">0{index + 1} / {highlight.label}</span>
                 </div>
                 <h3>{highlight.title}</h3>
               </article>
+              </Reveal>
             ))}
           </div>
+          <Reveal className="athletics-reveal" reducedMotion={Boolean(reduceMotion)}>
           <article className="athletics-strip">
             <div className="athletics-number" aria-hidden="true">400<span>/</span>800</div>
             <div className="athletics-copy">
@@ -462,6 +521,7 @@ export default function Home() {
               {profile.athletics.events.map((event) => <span key={event}>{event}</span>)}
             </div>
           </article>
+          </Reveal>
         </section>
 
         <section className="contact-section section-wrap" id="contact">
@@ -469,6 +529,7 @@ export default function Home() {
             <span>07</span>
             <span>CONTACT</span>
           </div>
+          <Reveal className="contact-reveal" reducedMotion={Boolean(reduceMotion)}>
           <div className="contact-content">
             <div>
               <p className="eyebrow">LET’S CONNECT</p>
@@ -488,6 +549,7 @@ export default function Home() {
               </ExternalLink>
             </div>
           </div>
+          </Reveal>
         </section>
       </main>
 
