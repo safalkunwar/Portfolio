@@ -446,3 +446,112 @@ body { background: #eaf0ff; color: var(--ink); }
     transition-duration: .01ms !important;
   }
 }
+
+/* A light snowfall sits behind the page content and never blocks interaction. */
+.portfolio-shell { position: relative; isolation: isolate; }
+.portfolio-shell > main, .portfolio-shell > footer { position: relative; z-index: 1; }
+.site-header { z-index: 10; }
+.snowfall {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.snowfall i {
+  position: absolute;
+  top: -8px;
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 7px #fff9;
+  opacity: 0;
+  animation: snow-drift linear infinite;
+}
+@keyframes snow-drift {
+  0% { transform: translate3d(0, -8vh, 0); opacity: 0; }
+  12% { opacity: .62; }
+  82% { opacity: .38; }
+  100% { transform: translate3d(var(--snow-drift), 108vh, 0) rotate(240deg); opacity: 0; }
+}
+
+.interests-section { padding-top: 73px; padding-bottom: 78px; border-top: 1px solid #d5def0; }
+.interests-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 29px;
+}
+.interests-intro h2 { margin: 0; color: #293b60; font: 500 clamp(34px, 4vw, 48px)/1.12 'Playfair Display', Georgia, serif; letter-spacing: -.04em; }
+.interests-intro p { margin: 11px 0 0; color: #6d7b97; font-size: 12px; }
+.interests-toggle {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 7px 9px 7px 18px;
+  border: 1px solid #bccbec;
+  border-radius: 999px;
+  background: #f9faff;
+  color: #3658a9;
+  font: 600 11px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.interests-toggle:hover { border-color: #8ba3db; background: #fff; box-shadow: 0 8px 22px #40578312; }
+.interests-toggle:focus-visible { outline: 3px solid #7893d9; outline-offset: 3px; }
+.interests-toggle-icon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e4eaff;
+  color: #4768bb;
+  font-size: 19px;
+  font-weight: 400;
+}
+.interests-panel-clip { overflow: hidden; }
+.interests-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, .78fr) 1.22fr;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #dce4f3;
+  border-radius: 22px;
+  background: #fdfdff;
+  box-shadow: 0 16px 38px #40578311;
+}
+.interests-photo { position: relative; min-height: 360px; margin: 0; overflow: hidden; background: #d9e5fa; }
+.interests-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #14213b9c); content: ''; }
+.interests-photo img { display: block; width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: center 55%; }
+.interests-photo figcaption { position: absolute; z-index: 1; right: 15px; bottom: 14px; left: 15px; color: #fff; font: 500 17px 'Playfair Display', Georgia, serif; text-shadow: 0 2px 10px #101a35aa; }
+.interests-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; align-content: center; padding: 28px; }
+.interests-list-block { padding-top: 6px; }
+.interests-overline { color: #687da9; font: 8px var(--mono); letter-spacing: .12em; }
+.interests-list-block h3 { margin: 10px 0 14px; color: #2e426b; font: 500 22px 'Playfair Display', Georgia, serif; }
+.interests-list-block ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.interests-list-block li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 10px 0; border-top: 1px solid #e5eaf4; color: #536483; font-size: 11px; line-height: 1.55; }
+.interests-list-block li span { color: #8494b6; font: 8px var(--mono); padding-top: 3px; }
+
+@media (max-width: 900px) {
+  .interests-panel { grid-template-columns: minmax(220px, .75fr) 1.25fr; }
+  .interests-lists { gap: 18px; padding: 22px; }
+}
+@media (max-width: 640px) {
+  .interests-section { padding-top: 64px; padding-bottom: 67px; }
+  .interests-intro { display: block; margin-top: 26px; }
+  .interests-intro h2 { font-size: 36px; }
+  .interests-intro p { max-width: 280px; line-height: 1.7; }
+  .interests-toggle { width: 100%; margin-top: 18px; }
+  .interests-panel { grid-template-columns: 1fr; border-radius: 17px; }
+  .interests-photo, .interests-photo img { min-height: 250px; max-height: 310px; }
+  .interests-lists { grid-template-columns: 1fr; gap: 23px; padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+  .interests-toggle { transition: none; }
+}

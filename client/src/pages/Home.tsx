@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { profile } from '../content/portfolio';
 import SkillsMapLoader from '../components/SkillsMapLoader';
@@ -55,6 +55,31 @@ function Reveal({
   );
 }
 
+function Snowfall() {
+  return (
+    <div className="snowfall" aria-hidden="true">
+      {Array.from({ length: 24 }, (_, index) => {
+        const duration = 18 + ((index * 7) % 13);
+        const drift = ((index * 19) % 70) - 35;
+
+        return (
+          <i
+            key={index}
+            style={{
+              left: `${(index * 37) % 100}%`,
+              animationDelay: `-${(index * 11) % duration}s`,
+              animationDuration: `${duration}s`,
+              width: `${2 + (index % 4)}px`,
+              height: `${2 + (index % 4)}px`,
+              '--snow-drift': `${drift}px`,
+            } as CSSProperties}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
 function ProjectArtwork({ index, name }: { index: number; name: string }) {
   return (
     <div className={`project-artwork project-artwork-${index + 1}`} aria-hidden="true">
@@ -102,6 +127,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [interestsOpen, setInterestsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const navItems = [
     ['About', '#about'],
@@ -114,6 +140,7 @@ export default function Home() {
 
   return (
     <div className="portfolio-shell">
+      <Snowfall />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -524,9 +551,78 @@ export default function Home() {
           </Reveal>
         </section>
 
-        <section className="contact-section section-wrap" id="contact">
+        <section className="interests-section section-wrap" id="hobbies">
           <div className="section-kicker">
             <span>07</span>
+            <span>OUTSIDE THE ROUTINE</span>
+          </div>
+          <div className="interests-intro">
+            <div>
+              <h2>Hobbies &amp; To-do List</h2>
+              <p>A few things I enjoy, and a few I hope to try.</p>
+            </div>
+            <button
+              className="interests-toggle"
+              type="button"
+              aria-expanded={interestsOpen}
+              aria-controls="hobbies-panel"
+              onClick={() => setInterestsOpen((open) => !open)}
+            >
+              <span>{interestsOpen ? 'Close list' : 'Open my list'}</span>
+              <span className="interests-toggle-icon" aria-hidden="true">{interestsOpen ? '−' : '+'}</span>
+            </button>
+          </div>
+          <motion.div
+            id="hobbies-panel"
+            className="interests-panel-clip"
+            aria-hidden={!interestsOpen}
+            inert={!interestsOpen}
+            initial={false}
+            animate={
+              interestsOpen
+                ? { height: 'auto', opacity: 1, y: 0, marginTop: 23 }
+                : { height: 0, opacity: 0, y: 8, marginTop: 0 }
+            }
+            transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="interests-panel">
+              <figure className="interests-photo">
+                <img
+                  src="/images/portfolio/mountain-hike.jpg"
+                  alt="Safal standing in a snowy mountain landscape."
+                  loading="lazy"
+                />
+                <figcaption>Making room for the view.</figcaption>
+              </figure>
+              <div className="interests-lists">
+                <div className="interests-list-block">
+                  <span className="interests-overline">HOBBIES</span>
+                  <h3>Things I enjoy</h3>
+                  <ul>
+                    <li><span>01</span>Hiking</li>
+                    <li><span>02</span>Exploring the world</li>
+                    <li><span>03</span>Swimming</li>
+                    <li><span>04</span>Walking</li>
+                  </ul>
+                </div>
+                <div className="interests-list-block">
+                  <span className="interests-overline">TO TRY</span>
+                  <h3>On my list</h3>
+                  <ul>
+                    <li><span>01</span>Scuba diving</li>
+                    <li><span>02</span>Solo skydiving</li>
+                    <li><span>03</span>Try a giant swing</li>
+                    <li><span>04</span>Many more places and experiences</li>
+                  </ul>
+                  </div>
+                </div>
+            </div>
+          </motion.div>
+        </section>
+
+        <section className="contact-section section-wrap" id="contact">
+          <div className="section-kicker">
+            <span>08</span>
             <span>CONTACT</span>
           </div>
           <Reveal className="contact-reveal" reducedMotion={Boolean(reduceMotion)}>
