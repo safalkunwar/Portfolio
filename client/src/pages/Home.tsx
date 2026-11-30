@@ -19,6 +19,50 @@ function DownloadIcon() {
   );
 }
 
+function Cloud({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 170 90" aria-hidden="true">
+      <path d="M37 76h94c15 0 27-12 27-27 0-14-11-26-25-27C126 10 114 2 99 2 82 2 68 13 63 28c-5-4-11-6-18-6-16 0-29 13-29 29 0 14 9 25 21 25Z" />
+    </svg>
+  );
+}
+
+function ProjectArtwork({ index, name }: { index: number; name: string }) {
+  return (
+    <div className={`project-artwork project-artwork-${index + 1}`} aria-hidden="true">
+      <div className="art-browser-bar">
+        <span /><span /><span />
+        <small>{name}</small>
+      </div>
+      <div className="art-canvas">
+        {index === 0 ? (
+          <div className="art-map-scene">
+            <i className="map-road map-road-one" />
+            <i className="map-road map-road-two" />
+            <i className="map-road map-road-three" />
+            <b className="map-pin map-pin-one" />
+            <b className="map-pin map-pin-two" />
+            <div className="art-place-card"><small>LOCAL EXPERIENCES</small><strong>Find your next story</strong><span>Culture · tea spots · hikes</span></div>
+          </div>
+        ) : index === 1 ? (
+          <div className="art-assessment-scene">
+            <div className="art-assessment-nav"><span>Practice session</span><b>Speaking</b></div>
+            <div className="art-waveform"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+            <div className="art-feedback"><small>YOUR RESPONSE</small><strong>Practice · Review · Improve</strong><span>Feedback designed to guide the next attempt.</span></div>
+          </div>
+        ) : (
+          <div className="art-language-scene">
+            <div className="art-word-card"><small>DAILY PRACTICE</small><strong>One new word</strong><span>Listen · repeat · remember</span></div>
+            <div className="art-word-stack"><i /><i /><i /></div>
+            <span className="art-language-chip">LANGUAGE LAB</span>
+          </div>
+        )}
+      </div>
+      <span className="artwork-index">0{index + 1}</span>
+    </div>
+  );
+}
+
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noreferrer">
@@ -33,9 +77,9 @@ export default function Home() {
   const reduceMotion = useReducedMotion();
   const navItems = [
     ['About', '#about'],
-    ['Experience', '#experience'],
+    ['Journey', '#experience'],
     ['Research', '#research'],
-    ['Work', '#work'],
+    ['Projects', '#work'],
     ['Skills', '#skills'],
     ['Highlights', '#credentials'],
   ];
@@ -78,7 +122,7 @@ export default function Home() {
             </a>
           ))}
           <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>
-            Contact <Arrow diagonal />
+            Let’s talk <Arrow diagonal />
           </a>
         </nav>
       </header>
@@ -91,13 +135,11 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
           >
-            <p className="eyebrow">
-              <span className="eyebrow-rule" /> {profile.location} <span>·</span> Portfolio
-            </p>
-            <h1 id="hero-title">{profile.headline}</h1>
+            <p className="eyebrow"><span className="eyebrow-rule" /> HELLO, I’M SAFAL</p>
+            <h1 id="hero-title">Safal <em>Kunwar</em></h1>
+            <p className="hero-subtitle">Technology, research &amp; useful ideas.</p>
             <p className="hero-identity">
-              Information Technology Graduate <span>·</span> Civil Engineering Background{' '}
-              <span>·</span> Software Developer <span>·</span> AI Research Enthusiast
+              Information Technology <span>·</span> Civil Engineering <span>·</span> AI research
             </p>
             <p className="hero-intro">{profile.introduction}</p>
             <div className="hero-actions">
@@ -114,16 +156,15 @@ export default function Home() {
           </motion.div>
 
           <motion.aside
-            className="hero-note"
-            aria-label="Profile overview"
+            className="hero-visual"
+            aria-label="Portrait and profile highlights"
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.55, delay: 0.08, ease: 'easeOut' }}
           >
-            <div className="hero-note-top">
-              <span>FIELD NOTE / 01</span>
-              <span>SAFAL KUNWAR</span>
-            </div>
+            <Cloud className="hero-cloud hero-cloud-back" />
+            <Cloud className="hero-cloud hero-cloud-front" />
+            <span className="hero-float-tag hero-float-tag-top">Curious by nature</span>
             <div className="hero-portrait-wrap">
               <img
                 className="hero-portrait"
@@ -131,30 +172,22 @@ export default function Home() {
                 alt="Safal speaking at a technology event."
                 fetchPriority="high"
               />
-              <span className="hero-photo-caption">RESEARCH · TEACHING · TECHNOLOGY</span>
+              <span className="hero-photo-caption">{profile.name} · {profile.location}</span>
             </div>
-            <div className="hero-note-bottom">
-              <p>
-                Curiosity across disciplines.
-                <br />
-                <strong>Ideas made useful.</strong>
-              </p>
-              <span>
-                IT <i>×</i> CIVIL <i>×</i> AI
-              </span>
-            </div>
+            <span className="hero-float-tag hero-float-tag-bottom">400 m · 800 m athlete</span>
           </motion.aside>
-          <div className="identity-strip" aria-label="Professional areas">
+          <div className="hero-stats" aria-label="Portfolio highlights">
             {[
-              'Information Technology',
-              'Civil Engineering',
-              'Software Development',
-              'AI & Research',
+              [String(profile.selectedProjects.length).padStart(2, '0'), 'Selected projects'],
+              [String(profile.certifications.length).padStart(2, '0'), 'Credentials'],
+              [String(profile.athletics.events.length).padStart(2, '0'), 'Race distances'],
+              ['~2 yrs', 'Teaching experience'],
             ].map((item, index) => (
-              <span key={item}>
+              <article className="hero-stat" key={item[1]}>
+                <strong>{item[0]}</strong>
+                <span>{item[1]}</span>
                 <i>0{index + 1}</i>
-                {item}
-              </span>
+              </article>
             ))}
           </div>
         </section>
@@ -165,20 +198,26 @@ export default function Home() {
             <span>ABOUT</span>
           </div>
           <div className="intro-content">
-            <h2>
-              A practical mindset,
-              <br />
-              <em>shaped by different fields.</em>
-            </h2>
+            <div className="about-photo-stack">
+              <img src="/images/portfolio/hackathon-talk.jpg" alt="Safal speaking at a hackathon event." loading="lazy" />
+              <span className="about-photo-note">A moment from the stage</span>
+              <Cloud className="about-cloud" />
+            </div>
             <div className="intro-copy">
+              <p className="eyebrow">A LITTLE ABOUT ME</p>
+              <h2>
+                Different fields.
+                <br />
+                <em>One curious mind.</em>
+              </h2>
               <p>
                 My path brings together Information Technology and a Civil Engineering background.
                 I’m interested in how clear thinking, useful software, and careful research can help
                 solve everyday problems.
               </p>
               <p>
-                Alongside building web projects, I’ve taught English and PTE preparation, and
-                explored questions about trust and reliability in AI-assisted medical diagnosis.
+                Alongside building web projects, I’ve taught English and PTE preparation, explored
+                trustworthy AI, and found focus and discipline through athletics.
               </p>
             </div>
           </div>
@@ -274,11 +313,7 @@ export default function Home() {
           <div className="project-grid">
             {profile.selectedProjects.map((project, index) => (
               <article className="project-card" key={project.name}>
-                <div className={`project-index project-index-${index + 1}`}>
-                  <span>PROJECT / 0{index + 1}</span>
-                  <span>{project.status}</span>
-                  <b aria-hidden="true">{String(index + 1).padStart(2, '0')}</b>
-                </div>
+                <ProjectArtwork index={index} name={project.name} />
                 <div className="project-copy">
                   <p className="project-category">{project.category}</p>
                   <h3>{project.name}</h3>
@@ -442,7 +477,7 @@ export default function Home() {
                 <br />
                 <em>with a conversation.</em>
               </h2>
-              <p className="contact-intro">Find my projects and public profile here.</p>
+          <p className="contact-intro">I’m always glad to meet people building thoughtful things.</p>
             </div>
             <div className="contact-links">
               <ExternalLink href={profile.links.github}>
