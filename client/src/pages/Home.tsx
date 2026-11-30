@@ -588,7 +588,7 @@ export default function Home() {
             <div className="interests-panel">
               <figure className="interests-photo">
                 <img
-                  src="/images/portfolio/mountain-hike.jpg"
+                  src="/images/portfolio/mountain-hike.jpg?v=213aacd"
                   alt="Safal standing in a snowy mountain landscape."
                   loading="lazy"
                 />
