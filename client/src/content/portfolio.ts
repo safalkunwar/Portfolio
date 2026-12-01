@@ -1,58 +1,67 @@
 export const profile = {
   name: 'Safal Kunwar',
-  location: 'Nepal',
+  location: 'Pokhara, Nepal',
   headline: 'Full-Stack Web Developer & Software Developer',
   introduction:
-    "Hi, I'm Safal. I build web apps from the front end to the back end, and work on software projects that solve everyday problems. I studied Information Technology and have a civil sub-engineering background. I'm also curious about AI, especially its use in medical diagnosis.",
+    "I'm Safal, a full-stack developer and Sub-Engineer (Civil) in Pokhara. I studied IT at Gandaki University, taught PTE and English for over two years, and completed a six-month municipal OJT. I'm interested in trustworthy AI and building a business of my own.",
   education: [
     {
-      title: 'Information Technology',
-      qualification: 'Bachelor of Information Technology (BIT)',
-      status: 'Graduate',
+      title: 'Bachelor of Information Technology (BIT)',
+      qualification: 'Gandaki University · CGPA 3.40',
+      status: '8th semester GPA: 3.78',
     },
     {
-      title: 'Civil Sub-Engineering',
-      qualification: 'Sub-Engineering studies',
-      status: 'Academic foundation',
+      title: 'Sub-Engineer (Civil)',
+      qualification: 'Completed 2020 · CGPA 3.32',
+      status: 'Completed',
     },
   ],
   experience: [
     {
-      title: 'English & PTE teaching',
-      context: 'Teaching',
-      duration: 'About two years',
+      title: 'PTE & English Language Instructor',
+      context: 'Local & international students',
+      duration: '2+ years',
       description:
-        'I taught English and helped students prepare for the PTE. Lessons focused on steady practice and feedback they could put to use.',
+        'I taught PTE and English through exam-focused practice and individual feedback. We worked on speaking, writing, reading, and listening, with lessons shaped around each student’s needs.',
     },
     {
-      title: 'Trustworthy AI in Medical Diagnosis',
-      context: 'Research internship · Xten',
+      title: 'Civil Engineering Sub-Engineer — OJT Trainee',
+      context: 'Modi Rural Municipality',
+      duration: '6 months · 2077/08/21–2078/03/25 BS',
+      description:
+        'I prepared AutoCAD building drawings and cost estimates, and took part in site supervision and other municipal engineering work.',
+    },
+    {
+      title: 'Trustworthy AI in Medical Diagnostics',
+      context: 'Research Intern · Xten',
       duration: undefined,
       description:
-        'At Xten, I looked at how AI can support medical diagnosis, where it can fall short, and what it takes for people to trust its results.',
+        'I contributed to a review of trustworthy AI in medical diagnostics, looking at reliability, limitations, and responsible use. I also worked on research and technical documentation about AI-assisted decisions.',
     },
   ],
   research: {
     title: 'Will You Trust Your Life with AI?',
-    type: 'Independent literature review',
+    type: 'Independent narrative literature review',
     description:
-      'I looked at what published research says about AI in medical diagnosis: where it can help, where it can fail, and why that matters to the people relying on it.',
+      'I reviewed research on trust, reliability, limitations, and responsible use of AI in healthcare. This paper was an independent project, separate from my Xten internship and other work.',
     themes: ['Trust', 'Reliability', 'Limitations'],
   },
   certifications: [
     {
       title: 'IDP IELTS Train the Trainer Workshop',
       issuer: 'IDP IELTS',
-      date: undefined,
+      date: 'May 2025',
+      detail: undefined,
       verificationUrl: undefined,
       type: 'Workshop certificate',
       imageUrl: '/images/portfolio/idp-trainer-workshop.jpg',
       imageAlt: 'Safal at the IDP IELTS Train the Trainer Workshop with his certificate.',
     },
     {
-      title: 'UK Knowledge Trained Counsellor',
+      title: 'UK Knowledge Agent — Qualified',
       issuer: 'British Council · UK Agent Quality Framework',
-      date: undefined,
+      date: 'Valid until 12 June 2028',
+      detail: 'Completed UK study-destination assessments and the national code of ethical practice.',
       verificationUrl: undefined,
       type: 'Training credential',
       imageUrl: '/images/portfolio/uk-knowledge-counsellor.png',
@@ -62,9 +71,20 @@ export const profile = {
       title: 'Manus Advanced Certificate',
       issuer: 'Manus Academy',
       date: 'May 3, 2026',
+      detail: undefined,
       verificationUrl:
         'https://academy.manus.im/certificate/manus-advanced-certificate-f7479f52-930e-4192-8798-7079f3a2604d',
       type: 'Verified certificate',
+      imageUrl: undefined,
+      imageAlt: undefined,
+    },
+    {
+      title: 'Mastering the IELTS Assessment Criteria',
+      issuer: 'Andrew Steele · IDP IELTS',
+      date: '4 April 2025',
+      detail: undefined,
+      verificationUrl: undefined,
+      type: 'Professional development',
       imageUrl: undefined,
       imageAlt: undefined,
     },
@@ -83,9 +103,19 @@ export const profile = {
       imageAlt: 'Safal speaking at an event about hackathon preparation, participation, and AI insights.',
     },
   ],
+  achievements: [
+    {
+      title: 'Province-Level Hackathon Finalist',
+      detail: 'Pokhara Research Centre · 20 December 2025',
+    },
+    {
+      title: 'Green Technology-Based Entrepreneurship Support Programme',
+      detail: 'Six months · University Grants Commission · June–November 2025',
+    },
+  ],
   athletics: {
     title: 'University athletics',
-    description: 'I placed in university 400 m and 800 m races.',
+    description: 'Second place in both races · 12 February 2026.',
     events: ['400 m', '800 m'],
   },
   selectedProjects: [
@@ -93,7 +123,7 @@ export const profile = {
       name: 'SATHI',
       category: 'Local experiences · Social platform',
       description:
-        'A platform that helps travelers find local companions for a walk, a tea stop, or a hike.',
+        'A Nepal-focused platform connecting people with local hosts and guides for activities and exploring the area.',
       technologies: ['React', 'TypeScript', 'Firebase', 'Leaflet'],
       liveUrl: 'https://hamrosathi.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/Rent-a-friend',
@@ -103,7 +133,7 @@ export const profile = {
       name: 'PTE Practice Platform',
       category: 'Learning · AI-assisted assessment',
       description:
-        'A place to practise PTE-style tasks and get AI-assisted scores and feedback.',
+        'A PTE preparation platform covering all 20 task types, with AI-assisted assessment and structured feedback.',
       technologies: ['TypeScript', 'React', 'Express', 'MySQL'],
       liveUrl: 'https://pte-alpha.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/PTE',
@@ -113,7 +143,7 @@ export const profile = {
       name: 'Lingua Class',
       category: 'Language learning · Classroom tools',
       description:
-        'A language-learning app with lessons, flashcards, speaking practice, and classroom tools.',
+        'A language-learning app with level-based lessons and speaking, reading, listening, and vocabulary activities.',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
       liveUrl: 'https://safalkunwar-lingua-class-five.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/lingua-class',
@@ -146,42 +176,55 @@ export const profile = {
   skills: [
     {
       category: 'Programming',
-      items: ['TypeScript', 'JavaScript'],
+      items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'PHP', 'Kotlin'],
       note: 'Languages I use in my software projects.',
     },
     {
       category: 'Frontend development',
-      items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+      items: ['React', 'Next.js', 'React Native', 'HTML5', 'CSS3', 'Tailwind CSS'],
       note: 'Tools I use to build the parts of an app people see and use.',
     },
     {
-      category: 'Backend & data',
-      items: ['Node.js', 'Express', 'Firebase', 'MySQL'],
+      category: 'Backend development',
+      items: ['Node.js', 'Express.js', 'Django', 'Spring Boot'],
+      note: 'Frameworks I use to build application logic and APIs.',
+    },
+    {
+      category: 'Databases',
+      items: ['MySQL', 'MongoDB', 'Firebase', 'SQL'],
       note: 'The server and data tools behind my projects.',
     },
     {
-      category: 'AI & research',
-      items: ['AI-assisted assessment', 'Trustworthy AI', 'Literature review'],
-      note: 'Things I have explored through my PTE project and AI research.',
+      category: 'Cloud & DevOps',
+      items: ['AWS', 'AWS S3', 'Docker', 'GitHub Actions', 'Vercel'],
+      note: 'Tools I use to deploy and maintain projects.',
     },
     {
-      category: 'Tools & platforms',
-      items: ['Git', 'GitHub Actions', 'Vercel', 'Leaflet'],
-      note: 'Tools I use to manage code, deploy apps, and build maps.',
+      category: 'Tools & integrations',
+      items: ['Git', 'GitHub', 'VS Code', 'Google Maps API', 'GPS / Geolocation', 'Leaflet'],
+      note: 'Tools I use for version control, maps, and location features.',
+    },
+    {
+      category: 'Civil sub-engineering',
+      items: ['AutoCAD', 'Building estimation', 'Site supervision'],
+      note: 'Practical experience from my municipal OJT.',
+    },
+    {
+      category: 'Professional skills',
+      items: ['PTE instruction', 'AI research', 'Technical writing', 'Communication', 'Entrepreneurship'],
+      note: 'Skills I’ve built through teaching, research, and project work.',
     },
   ],
   links: {
+    email: 'sawfallkunwar@gmail.com',
     github: 'https://github.com/safalkunwar',
-    linkedin: 'https://www.linkedin.com/in/safalkunwar/',
+    linkedin: 'https://www.linkedin.com/in/safal-kunwar95/',
   },
 };
 
 // Keep incomplete personal details out of the public page until Safal confirms them.
 export const contentToConfirm = [
-  'Institution names and attendance/graduation dates for BIT and civil sub-engineering.',
-  'Xten internship dates, title, and public-safe description of responsibilities.',
+  'Xten internship dates, if you want them listed.',
   'Research review PDF or publication URL, if one is ready to share.',
-  'A public scan or verification link for the IDP IELTS Train the Trainer certificate, if available.',
-  'The university, specific position, and event year for the 400 m and 800 m placements.',
-  'A professional email and genuine portrait photo, if they should appear publicly.',
+  'A public verification link for the IDP IELTS Train the Trainer certificate, if available.',
 ];

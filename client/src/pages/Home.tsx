@@ -1,5 +1,5 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { profile } from '../content/portfolio';
 import SkillsMapLoader from '../components/SkillsMapLoader';
 
@@ -52,6 +52,27 @@ function Reveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+function SignalText({
+  text,
+  reducedMotion,
+}: {
+  text: string;
+  reducedMotion: boolean;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.65 });
+
+  return (
+    <span
+      ref={ref}
+      className={isInView && !reducedMotion ? 'signal-text signal-text-active' : 'signal-text'}
+      data-signal={text}
+    >
+      {text}
+    </span>
   );
 }
 
@@ -117,8 +138,10 @@ function ProjectArtwork({ index, name }: { index: number; name: string }) {
 }
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  const opensNewTab = href.startsWith('https://') || href.startsWith('http://');
+
   return (
-    <a href={href} target="_blank" rel="noreferrer">
+    <a href={href} target={opensNewTab ? '_blank' : undefined} rel={opensNewTab ? 'noreferrer' : undefined}>
       {children}
       <Arrow diagonal />
     </a>
@@ -150,7 +173,7 @@ export default function Home() {
           <span className="brand-mark">SK</span>
           <span className="brand-name">
             {profile.name}
-            <small>Portfolio · Nepal</small>
+            <small>Full-stack developer · Pokhara</small>
           </span>
         </a>
         <button
@@ -198,9 +221,11 @@ export default function Home() {
             </div>
             <p className="eyebrow"><span className="eyebrow-rule" /> HELLO, I’M SAFAL</p>
             <h1 id="hero-title">Safal <em data-text="Kunwar">Kunwar</em></h1>
-            <p className="hero-subtitle">{profile.headline}</p>
+            <p className="hero-subtitle">
+              <SignalText text={profile.headline} reducedMotion={Boolean(reduceMotion)} />
+            </p>
             <p className="hero-identity">
-              Civil Sub Engineer <span>·</span> AI research <span>·</span> University 400 m / 800 m athlete
+              Sub-Engineer (Civil) <span>·</span> AI Research Enthusiast <span>·</span> Aspiring Entrepreneur
             </p>
             <p className="hero-intro">{profile.introduction}</p>
             <div className="hero-actions">
@@ -239,10 +264,10 @@ export default function Home() {
           </motion.aside>
           <div className="hero-stats" aria-label="Portfolio highlights">
             {[
-              [String(profile.selectedProjects.length).padStart(2, '0'), 'Selected projects'],
+              ['30+', 'GitHub repositories'],
               [String(profile.certifications.length).padStart(2, '0'), 'Credentials'],
-              [String(profile.athletics.events.length).padStart(2, '0'), 'Race distances'],
-              ['~2 yrs', 'Teaching experience'],
+              ['2nd', 'University race finish'],
+              ['2+ yrs', 'Teaching experience'],
             ].map((item, index) => (
               <motion.article
                 className="hero-stat"
@@ -278,18 +303,19 @@ export default function Home() {
             <div className="intro-copy">
               <p className="eyebrow">A LITTLE ABOUT ME</p>
               <h2>
-                A bit of civil.
+                Civil sub-engineering.
                 <br />
-                <em>A lot of software.</em>
+                <em><SignalText text="Then software." reducedMotion={Boolean(reduceMotion)} /></em>
               </h2>
               <p>
-                I studied civil sub-engineering before graduating in Information Technology. Now I
-                build full-stack web apps and other software. I enjoy working through the details
-                and seeing an idea come together.
+                I studied IT at Gandaki University and completed a civil sub-engineering programme.
+                During my municipal OJT, I worked on AutoCAD drawings, cost estimates, and site
+                supervision. These days, I build full-stack web apps and software projects.
               </p>
               <p>
-                I’ve also taught English and PTE for about two years, worked on research into AI and
-                medical diagnosis, and competed in university 400 m and 800 m races.
+                I’ve taught English and PTE to local and international students for over two years.
+                I’m also interested in trustworthy AI, and I placed second in university 400 m and
+                800 m races.
               </p>
             </div>
           </div>
@@ -315,13 +341,12 @@ export default function Home() {
           </div>
           <div className="section-heading-row">
             <h2>
-              Teaching, research,
+              Teaching, site work,
               <br />
-              <em>and technology.</em>
+              <em><SignalText text="and research." reducedMotion={Boolean(reduceMotion)} /></em>
             </h2>
             <p>
-              My experience so far has included teaching English and PTE prep, along with research
-              into AI in medical diagnosis.
+              I’ve worked in teaching, municipal engineering, and research. Here are the details.
             </p>
           </div>
           <div className="experience-list">
@@ -351,7 +376,7 @@ export default function Home() {
             <div className="research-layout">
               <div className="research-title-block">
                 <p className="eyebrow eyebrow-light">MY RESEARCH</p>
-                <h2>{profile.research.title}</h2>
+                <h2><SignalText text={profile.research.title} reducedMotion={Boolean(reduceMotion)} /></h2>
                 <p className="research-type">{profile.research.type}</p>
               </div>
               <div className="research-copy">
@@ -382,11 +407,11 @@ export default function Home() {
             <h2>
               Things I’ve
               <br />
-              <em>been building.</em>
+              <em><SignalText text="been building." reducedMotion={Boolean(reduceMotion)} /></em>
             </h2>
             <p>
-              Here are a few projects I’ve worked on. Try a live version or have a look through the
-              code.
+              I have more than 30 repositories on GitHub. These are a few projects I’d like to show;
+              each has a live demo or source code to explore.
             </p>
           </div>
           <div className="project-grid">
@@ -442,7 +467,7 @@ export default function Home() {
               <h2>
                 Skills &
                 <br />
-                <em>Technologies.</em>
+                <em><SignalText text="Technologies." reducedMotion={Boolean(reduceMotion)} /></em>
               </h2>
               <p>
                 The tools I’ve used to build projects, from the interface to the database.
@@ -491,7 +516,7 @@ export default function Home() {
             <div className="credentials-heading">
               <h2>
                 A few things<br />
-                <em>I’m proud of.</em>
+                <em><SignalText text="I’m proud of." reducedMotion={Boolean(reduceMotion)} /></em>
               </h2>
               <p>Workshops, a speaking event, and university athletics have all been part of my path.</p>
             </div>
@@ -516,6 +541,7 @@ export default function Home() {
                       {certificate.issuer}
                       {certificate.date ? ` · ${certificate.date}` : ''}
                     </p>
+                    {certificate.detail && <p className="certificate-detail">{certificate.detail}</p>}
                   </div>
                   {certificate.verificationUrl ? (
                     <ExternalLink href={certificate.verificationUrl}>View certificate</ExternalLink>
@@ -538,6 +564,17 @@ export default function Home() {
                 </div>
                 <h3>{highlight.title}</h3>
               </article>
+              </Reveal>
+            ))}
+          </div>
+          <div className="achievement-fact-grid" aria-label="Additional achievements">
+            {profile.achievements.map((achievement, index) => (
+              <Reveal className="achievement-fact-reveal" key={achievement.title} delay={index * 0.07} reducedMotion={Boolean(reduceMotion)}>
+                <article className="achievement-fact">
+                  <span>0{index + 1} / MILESTONE</span>
+                  <h3>{achievement.title}</h3>
+                  <p>{achievement.detail}</p>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -639,9 +676,12 @@ export default function Home() {
                 <br />
                 <em>in mind?</em>
               </h2>
-              <p className="contact-intro">Find me on GitHub or LinkedIn. I’m happy to chat about web development, software, or research.</p>
+              <p className="contact-intro">Email me, or find me on GitHub and LinkedIn. I’m happy to talk about web development, software, or research.</p>
             </div>
             <div className="contact-links">
+              <ExternalLink href={'mailto:' + profile.links.email}>
+                Email <span>{profile.links.email}</span>
+              </ExternalLink>
               <ExternalLink href={profile.links.github}>
                 GitHub <span>Projects and code</span>
               </ExternalLink>

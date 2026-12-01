@@ -13,15 +13,15 @@ const skillNodes: SkillNode[] = [
   { label: 'React', color: '#8bc9ff', position: [-1.9, 1.25, 0.2] },
   { label: 'TypeScript', color: '#7e9fff', position: [-0.55, 1.85, -0.1] },
   { label: 'Next.js', color: '#b4c2db', position: [0.95, 1.5, 0.15] },
-  { label: 'Tailwind CSS', color: '#83d2d0', position: [2.05, 0.8, -0.25] },
-  { label: 'Vite', color: '#9a8dff', position: [2.05, -0.45, 0.25] },
-  { label: 'Framer Motion', color: '#91aaff', position: [1.35, -1.5, -0.15] },
+  { label: 'React Native', color: '#83d2d0', position: [2.05, 0.8, -0.25] },
+  { label: 'Python', color: '#9a8dff', position: [2.05, -0.45, 0.25] },
+  { label: 'Django', color: '#91aaff', position: [1.35, -1.5, -0.15] },
   { label: 'Node.js', color: '#99c97b', position: [0.0, -1.85, 0.15] },
   { label: 'Express', color: '#c0c7d2', position: [-1.45, -1.4, -0.15] },
   { label: 'Firebase', color: '#ffd47a', position: [-2.1, -0.3, 0.2] },
   { label: 'MySQL', color: '#82badb', position: [-1.75, 0.42, 1.26] },
-  { label: 'Leaflet', color: '#a5ce86', position: [0.32, 0.24, 2.08] },
-  { label: 'GitHub Actions', color: '#9fb7ff', position: [1.89, 0.13, 1.11] },
+  { label: 'MongoDB', color: '#a5ce86', position: [0.32, 0.24, 2.08] },
+  { label: 'AWS', color: '#9fb7ff', position: [1.89, 0.13, 1.11] },
 ];
 
 function SkillOrb({ node, reducedMotion }: { node: SkillNode; reducedMotion: boolean }) {
