@@ -198,9 +198,9 @@ export default function Home() {
             </div>
             <p className="eyebrow"><span className="eyebrow-rule" /> HELLO, I’M SAFAL</p>
             <h1 id="hero-title">Safal <em data-text="Kunwar">Kunwar</em></h1>
-            <p className="hero-subtitle">Technology, research &amp; useful ideas.</p>
+            <p className="hero-subtitle">{profile.headline}</p>
             <p className="hero-identity">
-              Information Technology <span>·</span> Civil Engineering <span>·</span> AI research
+              Civil Sub Engineer <span>·</span> AI research <span>·</span> University 400 m / 800 m athlete
             </p>
             <p className="hero-intro">{profile.introduction}</p>
             <div className="hero-actions">
@@ -278,18 +278,18 @@ export default function Home() {
             <div className="intro-copy">
               <p className="eyebrow">A LITTLE ABOUT ME</p>
               <h2>
-                Different fields.
+                A bit of civil.
                 <br />
-                <em>One curious mind.</em>
+                <em>A lot of software.</em>
               </h2>
               <p>
-                My path brings together Information Technology and a Civil Engineering background.
-                I’m interested in how clear thinking, useful software, and careful research can help
-                solve everyday problems.
+                I studied civil sub-engineering before graduating in Information Technology. Now I
+                build full-stack web apps and other software. I enjoy working through the details
+                and seeing an idea come together.
               </p>
               <p>
-                Alongside building web projects, I’ve taught English and PTE preparation, explored
-                trustworthy AI, and found focus and discipline through athletics.
+                I’ve also taught English and PTE for about two years, worked on research into AI and
+                medical diagnosis, and competed in university 400 m and 800 m races.
               </p>
             </div>
           </div>
@@ -315,13 +315,13 @@ export default function Home() {
           </div>
           <div className="section-heading-row">
             <h2>
-              Learning by
+              Teaching, research,
               <br />
-              <em>doing the work.</em>
+              <em>and technology.</em>
             </h2>
             <p>
-              Teaching and research have strengthened the way I listen, explain ideas, and think
-              carefully about technology.
+              My experience so far has included teaching English and PTE prep, along with research
+              into AI in medical diagnosis.
             </p>
           </div>
           <div className="experience-list">
@@ -350,7 +350,7 @@ export default function Home() {
             <Reveal className="research-reveal" reducedMotion={Boolean(reduceMotion)}>
             <div className="research-layout">
               <div className="research-title-block">
-                <p className="eyebrow eyebrow-light">INDEPENDENT NARRATIVE LITERATURE REVIEW</p>
+                <p className="eyebrow eyebrow-light">MY RESEARCH</p>
                 <h2>{profile.research.title}</h2>
                 <p className="research-type">{profile.research.type}</p>
               </div>
@@ -365,7 +365,7 @@ export default function Home() {
                   ))}
                 </div>
                 <p className="research-footnote">
-                  A review of existing literature; it is not an experimental clinical study.
+                  This is a review of published research, not a clinical experiment.
                 </p>
               </div>
             </div>
@@ -385,8 +385,8 @@ export default function Home() {
               <em>been building.</em>
             </h2>
             <p>
-              Selected projects from my GitHub, with live demos where available. Each link opens the
-              project or its source repository.
+              Here are a few projects I’ve worked on. Try a live version or have a look through the
+              code.
             </p>
           </div>
           <div className="project-grid">
@@ -445,8 +445,7 @@ export default function Home() {
                 <em>Technologies.</em>
               </h2>
               <p>
-                A comprehensive toolkit of modern technologies — built and battle-tested in
-                production.
+                The tools I’ve used to build projects, from the interface to the database.
               </p>
             </div>
             <Reveal className="skills-reveal" reducedMotion={Boolean(reduceMotion)}>
@@ -457,7 +456,7 @@ export default function Home() {
                   <span>DRAG TO ROTATE</span>
                 </div>
                 <SkillsMapLoader reducedMotion={Boolean(reduceMotion)} />
-                <p className="skills-map-note">Core technologies found across the selected project repositories.</p>
+                <p className="skills-map-note">Tools used in the projects listed here.</p>
               </div>
               <div className="skills-grid">
                 {profile.skills.map((group, index) => (
@@ -491,10 +490,10 @@ export default function Home() {
           <div className="credentials-layout">
             <div className="credentials-heading">
               <h2>
-                Learning, sharing,<br />
-                <em>showing up.</em>
+                A few things<br />
+                <em>I’m proud of.</em>
               </h2>
-              <p>Training, speaking, and athletics each give me a different way to learn and contribute.</p>
+              <p>Workshops, a speaking event, and university athletics have all been part of my path.</p>
             </div>
             <div className="certificate-list">
               {profile.certifications.map((certificate, index) => (
@@ -560,12 +559,12 @@ export default function Home() {
         <section className="interests-section section-wrap" id="hobbies">
           <div className="section-kicker">
             <span>07</span>
-            <span>OUTSIDE THE ROUTINE</span>
+            <span>OUTSIDE WORK</span>
           </div>
           <div className="interests-intro">
             <div>
               <h2>Hobbies &amp; To-do List</h2>
-              <p>A few things I enjoy, and a few I hope to try.</p>
+              <p>Things I like doing—and a few I still want to try.</p>
             </div>
             <button
               className="interests-toggle"
@@ -598,7 +597,7 @@ export default function Home() {
                   alt="Safal standing in a snowy mountain landscape."
                   loading="lazy"
                 />
-                <figcaption>Making room for the view.</figcaption>
+                <figcaption>A day out in the mountains.</figcaption>
               </figure>
               <div className="interests-lists">
                 <div className="interests-list-block">
@@ -618,7 +617,7 @@ export default function Home() {
                     <li><span>01</span>Scuba diving</li>
                     <li><span>02</span>Solo skydiving</li>
                     <li><span>03</span>Try a giant swing</li>
-                    <li><span>04</span>Many more places and experiences</li>
+                    <li><span>04</span>More adventures to come</li>
                   </ul>
                   </div>
                 </div>
@@ -636,11 +635,11 @@ export default function Home() {
             <div>
               <p className="eyebrow">LET’S CONNECT</p>
               <h2>
-                Good work starts
+                Have a project
                 <br />
-                <em>with a conversation.</em>
+                <em>in mind?</em>
               </h2>
-          <p className="contact-intro">I’m always glad to meet people building thoughtful things.</p>
+              <p className="contact-intro">Find me on GitHub or LinkedIn. I’m happy to chat about web development, software, or research.</p>
             </div>
             <div className="contact-links">
               <ExternalLink href={profile.links.github}>
@@ -664,7 +663,7 @@ export default function Home() {
           </span>
         </a>
         <span className="footer-note">
-          Building practical technology. Exploring intelligent solutions.
+          I build web apps and software in Nepal.
         </span>
         <a className="back-top" href="#top">
           Back to top ↑

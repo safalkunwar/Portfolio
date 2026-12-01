@@ -1,9 +1,9 @@
 export const profile = {
   name: 'Safal Kunwar',
   location: 'Nepal',
-  headline: 'Building practical technology. Exploring intelligent solutions.',
+  headline: 'Full-Stack Web Developer & Software Developer',
   introduction:
-    "I'm an Information Technology graduate with a background in Civil Engineering, interested in building useful software products, exploring artificial intelligence, and solving practical problems through technology and research.",
+    "Hi, I'm Safal. I build web apps from the front end to the back end, and work on software projects that solve everyday problems. I studied Information Technology and have a civil sub-engineering background. I'm also curious about AI, especially its use in medical diagnosis.",
   education: [
     {
       title: 'Information Technology',
@@ -11,32 +11,32 @@ export const profile = {
       status: 'Graduate',
     },
     {
-      title: 'Civil Engineering',
-      qualification: 'Civil Engineering / Sub-Engineering background',
+      title: 'Civil Sub-Engineering',
+      qualification: 'Sub-Engineering studies',
       status: 'Academic foundation',
     },
   ],
   experience: [
     {
-      title: 'PTE & English language teaching',
-      context: 'Teaching experience',
-      duration: 'Approximately two years',
+      title: 'English & PTE teaching',
+      context: 'Teaching',
+      duration: 'About two years',
       description:
-        'English language instruction and PTE preparation, with an emphasis on practice, clear feedback, and student communication.',
+        'I taught English and helped students prepare for the PTE. Lessons focused on steady practice and feedback they could put to use.',
     },
     {
-      title: 'Trustworthy AI in Medical Diagnostics',
-      context: 'Xten internship / research',
+      title: 'Trustworthy AI in Medical Diagnosis',
+      context: 'Research internship · Xten',
       duration: undefined,
       description:
-        'Research and analytical work focused on evaluating the reliability and limitations of AI in medical diagnostics.',
+        'At Xten, I looked at how AI can support medical diagnosis, where it can fall short, and what it takes for people to trust its results.',
     },
   ],
   research: {
     title: 'Will You Trust Your Life with AI?',
-    type: 'Independent narrative literature review',
+    type: 'Independent literature review',
     description:
-      'A critical exploration of trust in AI-assisted medical diagnosis, including reliability, limitations, and the evidence people need before relying on an AI system.',
+      'I looked at what published research says about AI in medical diagnosis: where it can help, where it can fail, and why that matters to the people relying on it.',
     themes: ['Trust', 'Reliability', 'Limitations'],
   },
   certifications: [
@@ -85,7 +85,7 @@ export const profile = {
   ],
   athletics: {
     title: 'University athletics',
-    description: 'Position holder in university-level 400 m and 800 m races.',
+    description: 'I placed in university 400 m and 800 m races.',
     events: ['400 m', '800 m'],
   },
   selectedProjects: [
@@ -93,7 +93,7 @@ export const profile = {
       name: 'SATHI',
       category: 'Local experiences · Social platform',
       description:
-        'A Nepal-focused platform connecting travelers with local companions for cultural outings, tea spots, and hikes.',
+        'A platform that helps travelers find local companions for a walk, a tea stop, or a hike.',
       technologies: ['React', 'TypeScript', 'Firebase', 'Leaflet'],
       liveUrl: 'https://hamrosathi.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/Rent-a-friend',
@@ -103,7 +103,7 @@ export const profile = {
       name: 'PTE Practice Platform',
       category: 'Learning · AI-assisted assessment',
       description:
-        'A practice platform for PTE-style tasks, with AI-assisted scoring, feedback, and skill diagnostics described in the project repository.',
+        'A place to practise PTE-style tasks and get AI-assisted scores and feedback.',
       technologies: ['TypeScript', 'React', 'Express', 'MySQL'],
       liveUrl: 'https://pte-alpha.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/PTE',
@@ -113,7 +113,7 @@ export const profile = {
       name: 'Lingua Class',
       category: 'Language learning · Classroom tools',
       description:
-        'An interactive language-learning app with lessons, flashcards, speech exercises, and classroom features.',
+        'A language-learning app with lessons, flashcards, speaking practice, and classroom tools.',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
       liveUrl: 'https://safalkunwar-lingua-class-five.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/lingua-class',
@@ -124,21 +124,21 @@ export const profile = {
     {
       name: 'V-TRACK',
       description:
-        'A campus vehicle-tracking project exploring GPS location updates, route visibility, and geofencing.',
+        'A campus transport project exploring GPS updates, route tracking, and geofencing.',
       url: 'https://github.com/safalkunwar/V-TRACK',
       technologies: 'Campus mobility · GPS · Geofencing',
     },
     {
       name: 'AgriSense',
       description:
-        'An agriculture dashboard concept covering crop recommendations, weather, and market information.',
+        'An agriculture dashboard concept with crop suggestions, weather, and market updates.',
       url: 'https://github.com/safalkunwar/Agrisense',
       technologies: 'Agriculture · Weather · Market information',
     },
     {
       name: 'Office Management System',
       description:
-        'An internal operations app for student applications, class enrollments, documents, and staff activity.',
+        'An app for managing student applications, class enrollments, documents, and staff tasks.',
       url: 'https://github.com/safalkunwar/office',
       technologies: 'Student applications · Enrollment · Documents',
     },
@@ -147,27 +147,27 @@ export const profile = {
     {
       category: 'Programming',
       items: ['TypeScript', 'JavaScript'],
-      note: 'Languages used across the selected software projects.',
+      note: 'Languages I use in my software projects.',
     },
     {
       category: 'Frontend development',
       items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-      note: 'Libraries and frameworks found in the project repositories.',
+      note: 'Tools I use to build the parts of an app people see and use.',
     },
     {
       category: 'Backend & data',
       items: ['Node.js', 'Express', 'Firebase', 'MySQL'],
-      note: 'Application and data technologies used across project work.',
+      note: 'The server and data tools behind my projects.',
     },
     {
       category: 'AI & research',
       items: ['AI-assisted assessment', 'Trustworthy AI', 'Literature review'],
-      note: 'Topics connected to the PTE project and independent review.',
+      note: 'Things I have explored through my PTE project and AI research.',
     },
     {
       category: 'Tools & platforms',
       items: ['Git', 'GitHub Actions', 'Vercel', 'Leaflet'],
-      note: 'Source control, deployment, and mapping tools in the repositories.',
+      note: 'Tools I use to manage code, deploy apps, and build maps.',
     },
   ],
   links: {
@@ -178,7 +178,7 @@ export const profile = {
 
 // Keep incomplete personal details out of the public page until Safal confirms them.
 export const contentToConfirm = [
-  'Institution names and attendance/graduation dates for BIT and Civil Engineering.',
+  'Institution names and attendance/graduation dates for BIT and civil sub-engineering.',
   'Xten internship dates, title, and public-safe description of responsibilities.',
   'Research review PDF or publication URL, if one is ready to share.',
   'A public scan or verification link for the IDP IELTS Train the Trainer certificate, if available.',
