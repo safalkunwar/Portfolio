@@ -190,8 +190,13 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.62, ease: [0.22, 1, 0.36, 1] }}
           >
+            <div className="hero-console" aria-hidden="true">
+              <span className="hero-console-host">safal@portfolio</span>
+              <span className="hero-console-command"><b>:~$</b> whoami</span>
+              <i className="hero-console-cursor">_</i>
+            </div>
             <p className="eyebrow"><span className="eyebrow-rule" /> HELLO, I’M SAFAL</p>
-            <h1 id="hero-title">Safal <em>Kunwar</em></h1>
+            <h1 id="hero-title">Safal <em data-text="Kunwar">Kunwar</em></h1>
             <p className="hero-subtitle">Technology, research &amp; useful ideas.</p>
             <p className="hero-identity">
               Information Technology <span>·</span> Civil Engineering <span>·</span> AI research
@@ -447,7 +452,7 @@ export default function Home() {
             <div className="skills-layout">
               <div className="skills-map-column">
                 <div className="skills-map-heading">
-                  <span>INTERACTIVE TECHNOLOGY MAP</span>
+                  <span className="skills-map-status"><i aria-hidden="true" /> INTERACTIVE TECHNOLOGY MAP</span>
                   <span>DRAG TO ROTATE</span>
                 </div>
                 <SkillsMapLoader reducedMotion={Boolean(reduceMotion)} />

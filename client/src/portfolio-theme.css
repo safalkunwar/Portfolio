@@ -45,6 +45,26 @@ body { background: #eaf0ff; color: var(--ink); }
   padding-bottom: 155px;
 }
 .hero-copy { position: relative; z-index: 2; max-width: 630px; }
+.hero-console {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-bottom: 21px;
+  padding: 8px 11px;
+  border: 1px solid #d7e2f2;
+  border-left: 2px solid #72b59a;
+  border-radius: 5px;
+  background: linear-gradient(100deg, #f7faff, #f7faffc4);
+  color: #71809d;
+  font: 9px var(--mono);
+  letter-spacing: .01em;
+  box-shadow: 0 5px 16px #40578308;
+}
+.hero-console-host { color: #425d9b; }
+.hero-console-command b { color: #72917e; font-weight: 500; }
+.hero-console-cursor { color: #6dba92; font-style: normal; animation: console-cursor .9s steps(2, end) infinite; }
+@keyframes console-cursor { 50% { opacity: 0; } }
 .hero .eyebrow { margin-bottom: 25px; color: #6b7da9; font-size: 10px; letter-spacing: .13em; }
 .eyebrow-rule { width: 31px; background: #7993d8; }
 .hero h1 {
@@ -55,6 +75,22 @@ body { background: #eaf0ff; color: var(--ink); }
   letter-spacing: -.065em;
 }
 .hero h1 em { color: #4569c2; font-weight: 500; }
+.hero h1 em { position: relative; }
+.hero h1 em::after {
+  position: absolute;
+  inset: 0;
+  color: #8ddbb3;
+  content: attr(data-text);
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 2px 0 #8ddbb3, -2px 0 #7297f3;
+}
+.hero h1:hover em::after { animation: name-signal-correction .3s steps(2, end); }
+@keyframes name-signal-correction {
+  0% { clip-path: inset(62% 0 25%); opacity: .78; transform: translate(-2px, 1px); }
+  45% { clip-path: inset(17% 0 58%); opacity: .58; transform: translate(2px, -1px); }
+  100% { clip-path: inset(0); opacity: 0; transform: translate(0); }
+}
 .hero-subtitle { margin: 20px 0 0; color: #596a8a; font: 500 clamp(18px, 2.2vw, 26px)/1.35 'Playfair Display', Georgia, serif; }
 .hero-identity { margin: 13px 0 0; color: #7784a0; font-size: 11px; line-height: 1.8; }
 .hero-identity span { padding-inline: 5px; color: #9aa7c2; }
@@ -202,7 +238,24 @@ body { background: #eaf0ff; color: var(--ink); }
 .skills-map-column { border: 1px solid #253858; border-radius: 18px; background: #15233d; box-shadow: 0 14px 34px #344c7b1c; }
 .skills-map-heading { min-height: 43px; border-color: #ffffff20; color: #cad6f0; }
 .skills-map-heading span:first-child { color: #dce5ff; }
-.skills-map { height: 386px; }
+.skills-map-status { display: inline-flex; align-items: center; gap: 8px; }
+.skills-map-status i { width: 6px; height: 6px; border-radius: 50%; background: #8ad9ae; box-shadow: 0 0 0 4px #8ad9ae1b, 0 0 12px #8ad9ae99; animation: node-pulse 2.6s ease-in-out infinite; }
+@keyframes node-pulse { 50% { opacity: .52; box-shadow: 0 0 0 2px #8ad9ae10, 0 0 6px #8ad9ae55; } }
+.skills-map { position: relative; height: 386px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 48%, #243b69 0%, #15233d 68%); }
+.skills-map canvas { position: relative; z-index: 0; }
+.skills-map::before, .skills-map::after { position: absolute; z-index: 1; inset: 0; content: ''; pointer-events: none; }
+.skills-map::before {
+  background-image: linear-gradient(#c7dcff09 1px, transparent 1px), linear-gradient(90deg, #c7dcff09 1px, transparent 1px), repeating-linear-gradient(0deg, transparent 0 4px, #d2e3ff08 5px 5px);
+  background-size: 32px 32px, 32px 32px, auto;
+  opacity: .58;
+}
+.skills-map::after {
+  inset: -28% 0 auto;
+  height: 24%;
+  background: linear-gradient(180deg, transparent, #8ad9ae0b 42%, #9ce9c323 50%, #8ad9ae0b 58%, transparent);
+  animation: map-scan-pass 9s ease-in-out infinite;
+}
+@keyframes map-scan-pass { 0%, 14% { transform: translateY(-35%); opacity: 0; } 30% { opacity: .8; } 78% { opacity: .55; } 100% { transform: translateY(560px); opacity: 0; } }
 .skill-map-label { border-radius: 999px; background: #14213be8; }
 .skills-map-note { border-color: #ffffff20; color: #c5d0e5; }
 .skills-grid { border-color: #d7e0f1; }
@@ -337,6 +390,8 @@ body { background: #eaf0ff; color: var(--ink); }
   .skills-section { padding: 67px 0 73px; }
   .skills-map { height: 318px; }
   .skills-map-heading { padding-inline: 10px; font-size: 7px; }
+  .hero-console { gap: 6px; margin-bottom: 17px; padding: 7px 9px; font-size: 8px; }
+  .skills-map::after { height: 27%; }
   .skill-map-label { padding: 3px 5px; font-size: 7px; }
   .skills-heading { margin-bottom: 25px; }
   .skills-grid { grid-template-columns: 1fr; }
@@ -554,4 +609,6 @@ body { background: #eaf0ff; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
   .interests-toggle { transition: none; }
+  .hero-console-cursor, .skills-map-status i { animation: none; }
+  .hero h1:hover em::after, .skills-map::after { animation: none; }
 }
