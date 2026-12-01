@@ -140,6 +140,7 @@ export default function Home() {
 
   return (
     <div className="portfolio-shell">
+      <div className="background-scan" aria-hidden="true" />
       <Snowfall />
       <a className="skip-link" href="#main">
         Skip to content

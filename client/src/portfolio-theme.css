@@ -502,10 +502,45 @@ body { background: #eaf0ff; color: var(--ink); }
   }
 }
 
-/* A light snowfall sits behind the page content and never blocks interaction. */
+/* Fine signal lines and a slow sweep sit behind the content without blocking interaction. */
 .portfolio-shell { position: relative; isolation: isolate; }
 .portfolio-shell > main, .portfolio-shell > footer { position: relative; z-index: 1; }
 .site-header { z-index: 10; }
+.background-scan {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.background-scan::before, .background-scan::after {
+  position: absolute;
+  inset-inline: 0;
+  content: '';
+  pointer-events: none;
+}
+.background-scan::before {
+  inset-block: 0;
+  background-image: linear-gradient(#5773bb0a 1px, transparent 1px), linear-gradient(90deg, #5773bb0a 1px, transparent 1px), repeating-linear-gradient(0deg, transparent 0 5px, #4169ce08 6px 6px);
+  background-size: 54px 54px, 54px 54px, auto;
+  opacity: .7;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 44%, #000 0%, #000 34%, transparent 82%);
+  mask-image: radial-gradient(ellipse at 50% 44%, #000 0%, #000 34%, transparent 82%);
+}
+.background-scan::after {
+  top: -22vh;
+  height: 19vh;
+  background: linear-gradient(180deg, transparent, #8ad9ae08 34%, #6b9be51c 49%, #8ad9ae1a 51%, #6b9be508 57%, transparent);
+  opacity: 0;
+  animation: background-scan-pass 16s ease-in-out infinite;
+}
+@keyframes background-scan-pass {
+  0%, 6% { transform: translateY(-16vh); opacity: 0; }
+  14% { opacity: .55; }
+  58% { opacity: .34; }
+  76%, 100% { transform: translateY(142vh); opacity: 0; }
+}
 .snowfall {
   position: fixed;
   z-index: 0;
@@ -607,6 +642,7 @@ body { background: #eaf0ff; color: var(--ink); }
   .interests-lists { grid-template-columns: 1fr; gap: 23px; padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .background-scan { display: none; }
   .snowfall { display: none; }
   .interests-toggle { transition: none; }
   .hero-console-cursor, .skills-map-status i { animation: none; }
