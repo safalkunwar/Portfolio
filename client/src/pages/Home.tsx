@@ -65,44 +65,44 @@ function SignalText({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.65 });
   const isOnScreen = useInView(ref, { amount: 0.45 });
-  const fireflyTiming = useFireflyTiming();
+  const highlightTiming = useHighlightTiming();
 
   return (
     <span
       ref={ref}
       className={[
         'signal-text',
-        'firefly-text',
+        'highlight-text',
         isInView && !reducedMotion ? 'signal-text-active' : '',
-        isOnScreen && !reducedMotion ? 'firefly-text-active' : '',
+        isOnScreen && !reducedMotion ? 'highlight-text-active' : '',
       ].filter(Boolean).join(' ')}
       data-signal={text}
-      style={fireflyTiming}
+      style={highlightTiming}
     >
       {text}
     </span>
   );
 }
 
-type FireflyStyle = CSSProperties & {
-  '--firefly-period': string;
-  '--firefly-delay': string;
+type HighlightStyle = CSSProperties & {
+  '--highlight-period': string;
+  '--highlight-delay': string;
 };
 
-function useFireflyTiming(): FireflyStyle {
-  const [timing] = useState<FireflyStyle>(() => {
+function useHighlightTiming(): HighlightStyle {
+  const [timing] = useState<HighlightStyle>(() => {
     const period = 13 + Math.random() * 11;
 
     return {
-      '--firefly-period': String(period) + 's',
-      '--firefly-delay': String(-Math.random() * period) + 's',
+      '--highlight-period': String(period) + 's',
+      '--highlight-delay': String(-Math.random() * period) + 's',
     };
   });
 
   return timing;
 }
 
-function FireflyText({
+function HighlightText({
   text,
   reducedMotion,
 }: {
@@ -111,13 +111,13 @@ function FireflyText({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isOnScreen = useInView(ref, { amount: 0.45 });
-  const fireflyTiming = useFireflyTiming();
+  const highlightTiming = useHighlightTiming();
 
   return (
     <span
       ref={ref}
-      className={isOnScreen && !reducedMotion ? 'firefly-text firefly-text-active' : 'firefly-text'}
-      style={fireflyTiming}
+      className={isOnScreen && !reducedMotion ? 'highlight-text highlight-text-active' : 'highlight-text'}
+      style={highlightTiming}
     >
       {text}
     </span>
@@ -273,11 +273,11 @@ export default function Home() {
               <SignalText text={profile.headline} reducedMotion={Boolean(reduceMotion)} />
             </p>
             <p className="hero-identity">
-              <FireflyText text="Sub-Engineer (Civil)" reducedMotion={Boolean(reduceMotion)} />
-              <span>·</span>
-              <FireflyText text="AI Research Enthusiast" reducedMotion={Boolean(reduceMotion)} />
-              <span>·</span>
-              <FireflyText text="Aspiring Entrepreneur" reducedMotion={Boolean(reduceMotion)} />
+              <HighlightText text="Sub-Engineer (Civil)" reducedMotion={Boolean(reduceMotion)} />
+              <span className="hero-divider">·</span>
+              <HighlightText text="AI Research Enthusiast" reducedMotion={Boolean(reduceMotion)} />
+              <span className="hero-divider">·</span>
+              <HighlightText text="Aspiring Entrepreneur" reducedMotion={Boolean(reduceMotion)} />
             </p>
             <p className="hero-intro">{profile.introduction}</p>
             <div className="hero-actions">
@@ -316,9 +316,9 @@ export default function Home() {
           </motion.aside>
           <div className="hero-stats" aria-label="Portfolio highlights">
             {[
-              ['30+', 'GitHub repositories'],
+              [profile.repositoryCount, 'GitHub repositories'],
               [String(profile.certifications.length).padStart(2, '0'), 'Credentials'],
-              ['2nd', 'University race finish'],
+              ['400 / 800 m', 'Runner & athlete'],
               ['2+ yrs', 'Teaching experience'],
             ].map((item, index) => (
               <motion.article
@@ -355,19 +355,21 @@ export default function Home() {
             <div className="intro-copy">
               <p className="eyebrow">A LITTLE ABOUT ME</p>
               <h2>
-                Civil sub-engineering.
+                From physical blueprints
                 <br />
-                <em><SignalText text="Then software." reducedMotion={Boolean(reduceMotion)} /></em>
+                <em><SignalText text="to full-stack code." reducedMotion={Boolean(reduceMotion)} /></em>
               </h2>
               <p>
-                I studied IT at Gandaki University and completed a civil sub-engineering programme.
-                During my municipal OJT, I worked on AutoCAD drawings, cost estimates, and site
-                supervision. These days, I build full-stack web apps and software projects.
+                My engineering mindset started on real construction sites. After completing a civil
+                sub-engineering program and handling AutoCAD drafting, cost estimation, and municipal
+                site supervision, I transitioned into IT at Gandaki University. Now, instead of physical
+                infrastructure, I architect full-stack web applications and modern software tools.
               </p>
               <p>
-                I’ve taught English and PTE to local and international students for over two years.
-                I’m also interested in trustworthy AI, and I placed second in university 400 m and
-                800 m races.
+                Outside of development, I’ve spent 2+ years coaching local and international students
+                in English and PTE, which sharpened how I communicate complex ideas clearly. I also
+                have a strong interest in trustworthy AI. Away from the screen, I’m an avid runner and
+                athlete who loves staying active and pushing my endurance.
               </p>
             </div>
           </div>
@@ -377,7 +379,7 @@ export default function Home() {
               <Reveal className="education-reveal" key={item.title} delay={index * 0.08} reducedMotion={Boolean(reduceMotion)}>
               <article className="education-item">
                 <span className="education-index">0{index + 1} / EDUCATION</span>
-                <h3><FireflyText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
+                <h3><HighlightText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                 <p>{item.qualification}</p>
                 <span className="education-status">{item.status}</span>
               </article>
@@ -408,7 +410,7 @@ export default function Home() {
                 <span className="experience-number">0{index + 1}</span>
                 <div className="experience-main">
                   <p className="experience-context">{item.context}</p>
-                  <h3><FireflyText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
+                  <h3><HighlightText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                 </div>
                 <p className="experience-description">{item.description}</p>
                 {item.duration && <span className="experience-duration">{item.duration}</span>}
@@ -462,7 +464,7 @@ export default function Home() {
               <em><SignalText text="been building." reducedMotion={Boolean(reduceMotion)} /></em>
             </h2>
             <p>
-              I have more than 30 repositories on GitHub. These are a few projects I’d like to show;
+              I have {profile.repositoryCount} repositories on GitHub. These are a few projects I’d like to show;
               each has a live demo or source code to explore.
             </p>
           </div>
@@ -473,7 +475,7 @@ export default function Home() {
                 <ProjectArtwork index={index} name={project.name} />
                 <div className="project-copy">
                   <p className="project-category">{project.category}</p>
-                  <h3><FireflyText text={project.name} reducedMotion={Boolean(reduceMotion)} /></h3>
+                  <h3><HighlightText text={project.name} reducedMotion={Boolean(reduceMotion)} /></h3>
                   <p className="project-description">{project.description}</p>
                   <ul className="technology-list" aria-label={`${project.name} technologies`}>
                     {project.technologies.map((technology) => (
@@ -588,7 +590,7 @@ export default function Home() {
                   )}
                   <div className="certificate-copy">
                     <span className="certificate-label">0{index + 1} / CREDENTIAL</span>
-                    <h3><FireflyText text={certificate.title} reducedMotion={Boolean(reduceMotion)} /></h3>
+                    <h3><HighlightText text={certificate.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                     <p>
                       {certificate.issuer}
                       {certificate.date ? ` · ${certificate.date}` : ''}
@@ -624,7 +626,7 @@ export default function Home() {
               <Reveal className="achievement-fact-reveal" key={achievement.title} delay={index * 0.07} reducedMotion={Boolean(reduceMotion)}>
                 <article className="achievement-fact">
                   <span>0{index + 1} / MILESTONE</span>
-                  <h3><FireflyText text={achievement.title} reducedMotion={Boolean(reduceMotion)} /></h3>
+                  <h3><HighlightText text={achievement.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                   <p>{achievement.detail}</p>
                 </article>
               </Reveal>
@@ -635,7 +637,7 @@ export default function Home() {
             <div className="athletics-number" aria-hidden="true">400<span>/</span>800</div>
             <div className="athletics-copy">
               <span>ATHLETICS</span>
-              <h3><FireflyText text={profile.athletics.title} reducedMotion={Boolean(reduceMotion)} /></h3>
+              <h3><HighlightText text={profile.athletics.title} reducedMotion={Boolean(reduceMotion)} /></h3>
               <p>{profile.athletics.description}</p>
             </div>
             <div className="athletics-events" aria-label="Race events">

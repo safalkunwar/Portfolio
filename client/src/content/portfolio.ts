@@ -1,50 +1,51 @@
 export const profile = {
   name: 'Safal Kunwar',
   location: 'Pokhara, Nepal',
-  headline: 'Full-Stack Web Developer & Software Developer',
+  repositoryCount: '36+',
+  headline: 'Full-Stack Web Developer',
   introduction:
-    "I'm Safal, a full-stack developer and Sub-Engineer (Civil) in Pokhara. I studied IT at Gandaki University, taught PTE and English for over two years, and completed a six-month municipal OJT. I'm interested in trustworthy AI and building a business of my own.",
+    'An Information Technology graduate and Civil Sub-Engineer who brings structural engineering rigor to full-stack software. I build cloud-backed applications, explore trustworthy AI in medical diagnostics, and have coached local and international students in English and PTE Academic for more than two years.',
   education: [
     {
       title: 'Bachelor of Information Technology (BIT)',
-      qualification: 'Gandaki University · CGPA 3.40',
-      status: '8th semester GPA: 3.78',
+      qualification: 'Gandaki University, Nepal · CGPA 3.40',
+      status: 'Completed 2026',
     },
     {
       title: 'Sub-Engineer (Civil)',
-      qualification: 'Completed 2020 · CGPA 3.32',
-      status: 'Completed',
+      qualification: 'Shree Nava Jagriti, Nepal · CGPA 3.32',
+      status: 'Completed 2020',
     },
   ],
   experience: [
     {
+      title: 'Trustworthy AI in Medical Diagnostics — Research Intern',
+      context: 'Xten',
+      duration: '3+ months',
+      description:
+        'Conducted a critical review of trustworthy AI in medical diagnostics, evaluating model reliability, clinical limitations, and responsible deployment frameworks. Authored research and technical documentation on safety and transparency in AI-assisted medical decisions.',
+    },
+    {
       title: 'PTE & English Language Instructor',
-      context: 'Local & international students',
+      context: 'Independent Educator · Local & international students',
       duration: '2+ years',
       description:
-        'I taught PTE and English through exam-focused practice and individual feedback. We worked on speaking, writing, reading, and listening, with lessons shaped around each student’s needs.',
+        'Delivered structured PTE Academic and English instruction through targeted diagnostics and exam-focused coaching. Helped students improve across speaking, writing, reading, and listening with individual practice plans and clear feedback.',
     },
     {
       title: 'Civil Engineering Sub-Engineer — OJT Trainee',
       context: 'Modi Rural Municipality',
       duration: '6 months · 2077/08/21–2078/03/25 BS',
       description:
-        'I prepared AutoCAD building drawings and cost estimates, and took part in site supervision and other municipal engineering work.',
-    },
-    {
-      title: 'Trustworthy AI in Medical Diagnostics',
-      context: 'Research Intern · Xten',
-      duration: undefined,
-      description:
-        'I contributed to a review of trustworthy AI in medical diagnostics, looking at reliability, limitations, and responsible use. I also worked on research and technical documentation about AI-assisted decisions.',
+        'Prepared technical AutoCAD building drawings and detailed construction cost estimates. Participated in site supervision and municipal engineering workflows to check construction against technical specifications.',
     },
   ],
   research: {
     title: 'Will You Trust Your Life with AI?',
     type: 'Independent narrative literature review',
     description:
-      'I reviewed research on trust, reliability, limitations, and responsible use of AI in healthcare. This paper was an independent project, separate from my Xten internship and other work.',
-    themes: ['Trust', 'Reliability', 'Limitations'],
+      'An independent narrative literature review examining trust, reliability, failure modes, and responsible deployment of artificial intelligence in healthcare. This study was conducted separately from my Xten internship and coursework.',
+    themes: ['Trust', 'Reliability', 'Responsible AI'],
   },
   certifications: [
     {
@@ -58,23 +59,23 @@ export const profile = {
       imageAlt: 'Safal at the IDP IELTS Train the Trainer Workshop with his certificate.',
     },
     {
-      title: 'UK Knowledge Trained Counsellor',
+      title: 'Qualified UK Knowledge Agent',
       issuer: 'British Council · UK Agent Quality Framework',
       date: 'Valid until 12 June 2028',
-      detail: 'Qualified UK knowledge agent; completed study-destination assessments and the national code of ethical practice.',
+      detail: 'Completed UK study-destination assessments and the national code of ethical practice for education agents.',
       verificationUrl: undefined,
       type: 'Training credential',
       imageUrl: '/images/portfolio/uk-knowledge-counsellor.png',
       imageAlt: 'British Council and UK Agent Quality Framework badge for a UK knowledge trained counsellor.',
     },
     {
-      title: 'Manus Advanced Certificate',
+      title: 'Manus Advanced AI Certificate',
       issuer: 'Manus Academy',
-      date: 'May 3, 2026',
-      detail: undefined,
+      date: undefined,
+      detail: 'Also completed the Manus Intermediate AI certificate and 5-day AI Agents Intensive, Kaggle data science modules, and ICEF Academy international education agent training.',
       verificationUrl:
         'https://academy.manus.im/certificate/manus-advanced-certificate-f7479f52-930e-4192-8798-7079f3a2604d',
-      type: 'Verified certificate',
+      type: 'Verified AI certificate',
       imageUrl: undefined,
       imageAlt: undefined,
     },
@@ -109,13 +110,17 @@ export const profile = {
       detail: 'Pokhara Research Centre · 20 December 2025',
     },
     {
+      title: 'Hult Prize 2024 Campus Event · Team Loading',
+      detail: 'Gandaki University · Developed early-stage product prototypes and social-venture pitches for the global student entrepreneurship competition.',
+    },
+    {
       title: 'Green Technology-Based Entrepreneurship Support Programme',
       detail: 'Six months · University Grants Commission · June–November 2025',
     },
   ],
   athletics: {
-    title: 'University athletics',
-    description: 'Second place in both races · 12 February 2026.',
+    title: 'Running & athletics',
+    description: '400 m and 800 m runner, always looking for ways to stay active and build endurance.',
     events: ['400 m', '800 m'],
   },
   selectedProjects: [
@@ -123,7 +128,7 @@ export const profile = {
       name: 'SATHI',
       category: 'Local experiences · Social platform',
       description:
-        'A Nepal-focused platform connecting people with local hosts and guides for activities and exploring the area.',
+        'A Nepal-focused platform connecting travelers with local hosts and guides for curated community activities and exploration.',
       technologies: ['React', 'TypeScript', 'Firebase', 'Leaflet'],
       liveUrl: 'https://hamrosathi.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/Rent-a-friend',
@@ -133,7 +138,7 @@ export const profile = {
       name: 'PTE Practice Platform',
       category: 'Learning · AI-assisted assessment',
       description:
-        'A PTE preparation platform covering all 20 task types, with AI-assisted assessment and structured feedback.',
+        'A web-based exam preparation platform covering all 23 official PTE Academic task types, with AI-assisted assessment and structured performance feedback.',
       technologies: ['TypeScript', 'React', 'Express', 'MySQL'],
       liveUrl: 'https://pte-alpha.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/PTE',
@@ -143,7 +148,7 @@ export const profile = {
       name: 'Lingua Class',
       category: 'Language learning · Classroom tools',
       description:
-        'A language-learning app with level-based lessons and speaking, reading, listening, and vocabulary activities.',
+        'An interactive language-learning platform with level-based lessons and dedicated modules for speaking, reading, listening, and vocabulary.',
       technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
       liveUrl: 'https://safalkunwar-lingua-class-five.vercel.app/',
       repositoryUrl: 'https://github.com/safalkunwar/lingua-class',
@@ -154,14 +159,14 @@ export const profile = {
     {
       name: 'V-TRACK',
       description:
-        'A campus transport project exploring GPS updates, route tracking, and geofencing.',
+        'A location-aware tracking project using GPS, Google Maps API, and geofencing.',
       url: 'https://github.com/safalkunwar/V-TRACK',
       technologies: 'Campus mobility · GPS · Geofencing',
     },
     {
       name: 'AgriSense',
       description:
-        'An agriculture dashboard concept with crop suggestions, weather, and market updates.',
+        'A technology-driven agricultural solution with crop guidance, weather, and market information.',
       url: 'https://github.com/safalkunwar/Agrisense',
       technologies: 'Agriculture · Weather · Market information',
     },
@@ -224,7 +229,6 @@ export const profile = {
 
 // Keep incomplete personal details out of the public page until Safal confirms them.
 export const contentToConfirm = [
-  'Xten internship dates, if you want them listed.',
   'Research review PDF or publication URL, if one is ready to share.',
   'A public verification link for the IDP IELTS Train the Trainer certificate, if available.',
 ];

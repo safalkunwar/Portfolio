@@ -66,16 +66,16 @@ body { background: #eaf0ff; color: var(--ink); }
 .hero-console-cursor { color: #6dba92; font-style: normal; animation: console-cursor .9s steps(2, end) infinite; }
 @keyframes console-cursor { 50% { opacity: 0; } }
 .signal-text { position: relative; display: inline-block; }
-.firefly-text { position: relative; }
-.firefly-text-active {
-  animation: firefly-wink var(--firefly-period, 18s) ease-in-out var(--firefly-delay, 0s) infinite;
+.highlight-text { position: relative; color: #263b63; font-weight: 700; }
+.highlight-text-active {
+  animation: ink-emphasis var(--highlight-period, 18s) ease-in-out var(--highlight-delay, 0s) infinite;
 }
-@keyframes firefly-wink {
-  0%, 34%, 100% { text-shadow: 0 0 0 #8ddbb300, 0 0 0 #7297f300; }
-  36% { text-shadow: 0 0 7px #8ddbb35c, 0 0 17px #7297f326; }
-  38% { text-shadow: 0 0 1px #8ddbb319; }
-  41% { text-shadow: 0 0 5px #8ddbb344, 0 0 12px #7297f31c; }
-  44% { text-shadow: 0 0 0 #8ddbb300, 0 0 0 #7297f300; }
+@keyframes ink-emphasis {
+  0%, 34%, 100% { color: #263b63; }
+  36% { color: #14274f; }
+  38% { color: #0d1e40; }
+  41% { color: #172b55; }
+  44% { color: #263b63; }
 }
 .signal-text::before {
   position: absolute;
@@ -142,7 +142,7 @@ body { background: #eaf0ff; color: var(--ink); }
 }
 .hero-subtitle { margin: 20px 0 0; color: #596a8a; font: 500 clamp(18px, 2.2vw, 26px)/1.35 'Playfair Display', Georgia, serif; }
 .hero-identity { margin: 13px 0 0; color: #7784a0; font-size: 11px; line-height: 1.8; }
-.hero-identity span { padding-inline: 5px; color: #9aa7c2; }
+.hero-identity .hero-divider { padding-inline: 5px; color: #9aa7c2; font-weight: 400; }
 .hero-intro { max-width: 510px; margin: 20px 0 0; color: #667694; font-size: 14px; line-height: 1.9; }
 .hero-actions { align-items: center; gap: 10px; margin-top: 27px; }
 .button { min-height: 46px; padding-inline: 19px; border-radius: 999px; font-size: 11px; }
@@ -704,6 +704,6 @@ body { background: #eaf0ff; color: var(--ink); }
   .interests-toggle { transition: none; }
   .hero-console-cursor, .skills-map-status i { animation: none; }
   .hero h1:hover em::after, .skills-map::after { animation: none; }
-  .firefly-text-active { animation: none; }
+  .highlight-text-active { animation: none; }
   .signal-text-active::before, .signal-text-active::after { animation: none; }
 }
