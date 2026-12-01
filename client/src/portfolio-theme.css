@@ -66,6 +66,17 @@ body { background: #eaf0ff; color: var(--ink); }
 .hero-console-cursor { color: #6dba92; font-style: normal; animation: console-cursor .9s steps(2, end) infinite; }
 @keyframes console-cursor { 50% { opacity: 0; } }
 .signal-text { position: relative; display: inline-block; }
+.firefly-text { position: relative; }
+.firefly-text-active {
+  animation: firefly-wink var(--firefly-period, 18s) ease-in-out var(--firefly-delay, 0s) infinite;
+}
+@keyframes firefly-wink {
+  0%, 34%, 100% { text-shadow: 0 0 0 #8ddbb300, 0 0 0 #7297f300; }
+  36% { text-shadow: 0 0 7px #8ddbb35c, 0 0 17px #7297f326; }
+  38% { text-shadow: 0 0 1px #8ddbb319; }
+  41% { text-shadow: 0 0 5px #8ddbb344, 0 0 12px #7297f31c; }
+  44% { text-shadow: 0 0 0 #8ddbb300, 0 0 0 #7297f300; }
+}
 .signal-text::before {
   position: absolute;
   inset: 0;
@@ -693,5 +704,6 @@ body { background: #eaf0ff; color: var(--ink); }
   .interests-toggle { transition: none; }
   .hero-console-cursor, .skills-map-status i { animation: none; }
   .hero h1:hover em::after, .skills-map::after { animation: none; }
+  .firefly-text-active { animation: none; }
   .signal-text-active::before, .signal-text-active::after { animation: none; }
 }

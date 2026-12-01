@@ -64,12 +64,60 @@ function SignalText({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.65 });
+  const isOnScreen = useInView(ref, { amount: 0.45 });
+  const fireflyTiming = useFireflyTiming();
 
   return (
     <span
       ref={ref}
-      className={isInView && !reducedMotion ? 'signal-text signal-text-active' : 'signal-text'}
+      className={[
+        'signal-text',
+        'firefly-text',
+        isInView && !reducedMotion ? 'signal-text-active' : '',
+        isOnScreen && !reducedMotion ? 'firefly-text-active' : '',
+      ].filter(Boolean).join(' ')}
       data-signal={text}
+      style={fireflyTiming}
+    >
+      {text}
+    </span>
+  );
+}
+
+type FireflyStyle = CSSProperties & {
+  '--firefly-period': string;
+  '--firefly-delay': string;
+};
+
+function useFireflyTiming(): FireflyStyle {
+  const [timing] = useState<FireflyStyle>(() => {
+    const period = 13 + Math.random() * 11;
+
+    return {
+      '--firefly-period': String(period) + 's',
+      '--firefly-delay': String(-Math.random() * period) + 's',
+    };
+  });
+
+  return timing;
+}
+
+function FireflyText({
+  text,
+  reducedMotion,
+}: {
+  text: string;
+  reducedMotion: boolean;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isOnScreen = useInView(ref, { amount: 0.45 });
+  const fireflyTiming = useFireflyTiming();
+
+  return (
+    <span
+      ref={ref}
+      className={isOnScreen && !reducedMotion ? 'firefly-text firefly-text-active' : 'firefly-text'}
+      style={fireflyTiming}
     >
       {text}
     </span>
@@ -225,7 +273,11 @@ export default function Home() {
               <SignalText text={profile.headline} reducedMotion={Boolean(reduceMotion)} />
             </p>
             <p className="hero-identity">
-              Sub-Engineer (Civil) <span>·</span> AI Research Enthusiast <span>·</span> Aspiring Entrepreneur
+              <FireflyText text="Sub-Engineer (Civil)" reducedMotion={Boolean(reduceMotion)} />
+              <span>·</span>
+              <FireflyText text="AI Research Enthusiast" reducedMotion={Boolean(reduceMotion)} />
+              <span>·</span>
+              <FireflyText text="Aspiring Entrepreneur" reducedMotion={Boolean(reduceMotion)} />
             </p>
             <p className="hero-intro">{profile.introduction}</p>
             <div className="hero-actions">
@@ -325,7 +377,7 @@ export default function Home() {
               <Reveal className="education-reveal" key={item.title} delay={index * 0.08} reducedMotion={Boolean(reduceMotion)}>
               <article className="education-item">
                 <span className="education-index">0{index + 1} / EDUCATION</span>
-                <h3>{item.title}</h3>
+                <h3><FireflyText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                 <p>{item.qualification}</p>
                 <span className="education-status">{item.status}</span>
               </article>
@@ -356,7 +408,7 @@ export default function Home() {
                 <span className="experience-number">0{index + 1}</span>
                 <div className="experience-main">
                   <p className="experience-context">{item.context}</p>
-                  <h3>{item.title}</h3>
+                  <h3><FireflyText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                 </div>
                 <p className="experience-description">{item.description}</p>
                 {item.duration && <span className="experience-duration">{item.duration}</span>}
@@ -421,7 +473,7 @@ export default function Home() {
                 <ProjectArtwork index={index} name={project.name} />
                 <div className="project-copy">
                   <p className="project-category">{project.category}</p>
-                  <h3>{project.name}</h3>
+                  <h3><FireflyText text={project.name} reducedMotion={Boolean(reduceMotion)} /></h3>
                   <p className="project-description">{project.description}</p>
                   <ul className="technology-list" aria-label={`${project.name} technologies`}>
                     {project.technologies.map((technology) => (
@@ -536,7 +588,7 @@ export default function Home() {
                   )}
                   <div className="certificate-copy">
                     <span className="certificate-label">0{index + 1} / CREDENTIAL</span>
-                    <h3>{certificate.title}</h3>
+                    <h3><FireflyText text={certificate.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                     <p>
                       {certificate.issuer}
                       {certificate.date ? ` · ${certificate.date}` : ''}
@@ -572,7 +624,7 @@ export default function Home() {
               <Reveal className="achievement-fact-reveal" key={achievement.title} delay={index * 0.07} reducedMotion={Boolean(reduceMotion)}>
                 <article className="achievement-fact">
                   <span>0{index + 1} / MILESTONE</span>
-                  <h3>{achievement.title}</h3>
+                  <h3><FireflyText text={achievement.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                   <p>{achievement.detail}</p>
                 </article>
               </Reveal>
@@ -583,7 +635,7 @@ export default function Home() {
             <div className="athletics-number" aria-hidden="true">400<span>/</span>800</div>
             <div className="athletics-copy">
               <span>ATHLETICS</span>
-              <h3>{profile.athletics.title}</h3>
+              <h3><FireflyText text={profile.athletics.title} reducedMotion={Boolean(reduceMotion)} /></h3>
               <p>{profile.athletics.description}</p>
             </div>
             <div className="athletics-events" aria-label="Race events">

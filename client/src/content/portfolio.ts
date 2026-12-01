@@ -58,10 +58,10 @@ export const profile = {
       imageAlt: 'Safal at the IDP IELTS Train the Trainer Workshop with his certificate.',
     },
     {
-      title: 'UK Knowledge Agent — Qualified',
+      title: 'UK Knowledge Trained Counsellor',
       issuer: 'British Council · UK Agent Quality Framework',
       date: 'Valid until 12 June 2028',
-      detail: 'Completed UK study-destination assessments and the national code of ethical practice.',
+      detail: 'Qualified UK knowledge agent; completed study-destination assessments and the national code of ethical practice.',
       verificationUrl: undefined,
       type: 'Training credential',
       imageUrl: '/images/portfolio/uk-knowledge-counsellor.png',
