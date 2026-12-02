@@ -56,7 +56,7 @@ export const profile = {
       verificationUrl: undefined,
       type: 'Workshop certificate',
       imageUrl: '/images/portfolio/idp-trainer-workshop.jpg',
-      imageAlt: 'Safal at the IDP IELTS Train the Trainer Workshop with his certificate.',
+      imageAlt: 'A participant with a trainer at the IDP IELTS Train the Trainer Workshop.',
     },
     {
       title: 'Qualified UK Knowledge Agent',
@@ -95,13 +95,13 @@ export const profile = {
       title: 'Certificate presentation',
       label: 'Recognition',
       imageUrl: '/images/portfolio/certificate-presentation.jpg',
-      imageAlt: 'Safal receiving a certificate at an event.',
+      imageAlt: 'A participant receiving a certificate at an event.',
     },
     {
       title: 'Unlocking Hackathons: Preparation, Participation & AI Insights',
       label: 'Speaker',
       imageUrl: '/images/portfolio/hackathon-talk.jpg',
-      imageAlt: 'Safal speaking at an event about hackathon preparation, participation, and AI insights.',
+      imageAlt: 'A speaker discussing hackathon preparation, participation, and AI insights.',
     },
   ],
   achievements: [
@@ -120,8 +120,7 @@ export const profile = {
   ],
   athletics: {
     title: 'Running & athletics',
-    description: '400 m and 800 m runner, always looking for ways to stay active and build endurance.',
-    events: ['400 m', '800 m'],
+    description: 'I enjoy staying active, building endurance, and spending time outdoors.',
   },
   selectedProjects: [
     {

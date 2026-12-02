@@ -66,16 +66,24 @@ body { background: #eaf0ff; color: var(--ink); }
 .hero-console-cursor { color: #6dba92; font-style: normal; animation: console-cursor .9s steps(2, end) infinite; }
 @keyframes console-cursor { 50% { opacity: 0; } }
 .signal-text { position: relative; display: inline-block; }
-.highlight-text { position: relative; color: #263b63; font-weight: 700; }
+.highlight-text { position: relative; color: #16284d; font-weight: 700; }
+.keyword-highlight {
+  color: #122549;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #9eb1dc;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .14em;
+}
 .highlight-text-active {
   animation: ink-emphasis var(--highlight-period, 18s) ease-in-out var(--highlight-delay, 0s) infinite;
 }
 @keyframes ink-emphasis {
-  0%, 34%, 100% { color: #263b63; }
-  36% { color: #14274f; }
-  38% { color: #0d1e40; }
-  41% { color: #172b55; }
-  44% { color: #263b63; }
+  0%, 34%, 100% { color: #16284d; }
+  36% { color: #0d1d3d; }
+  38% { color: #06152f; }
+  41% { color: #102247; }
+  44% { color: #16284d; }
 }
 .signal-text::before {
   position: absolute;
@@ -168,17 +176,12 @@ body { background: #eaf0ff; color: var(--ink); }
   box-shadow: 0 28px 70px #415d9c20;
 }
 .hero-portrait { width: 100%; height: 100%; border: 0; border-radius: inherit; object-fit: cover; object-position: center 22%; mix-blend-mode: multiply; }
-.hero-photo-caption {
-  right: 12px; bottom: 12px; padding: 9px 12px; border: 1px solid #fff9; border-radius: 999px;
-  background: #f8faffed; color: #4c608c; font: 9px 'DM Sans', sans-serif; letter-spacing: .035em;
-}
 .hero-cloud { position: absolute; z-index: 2; width: 150px; fill: #fff; filter: drop-shadow(0 9px 13px #7688b41c); }
 .hero-cloud-back { top: 12px; right: -6px; width: 180px; opacity: .88; }
 .hero-cloud-front { bottom: 9px; left: -27px; width: 145px; }
 .hero-float-tag { position: absolute; z-index: 3; padding: 11px 16px; border: 1px solid #e0e6f4; border-radius: 999px; background: #fff; color: #56698f; font: 11px 'DM Sans', sans-serif; box-shadow: 0 10px 28px #344a7619; }
 .hero-float-tag-top { top: 74px; left: 0; transform: rotate(-5deg); }
-.hero-float-tag-bottom { right: 0; bottom: 45px; transform: rotate(4deg); }
-.hero-stats { position: absolute; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.hero-stats { position: absolute; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .hero-stat { position: relative; display: flex; min-height: 84px; flex-direction: column; justify-content: center; gap: 4px; padding: 13px 18px; border: 1px solid #e0e6f4; border-radius: 17px; background: #fff; box-shadow: 0 8px 24px #4057830b; }
 .hero-stat strong { color: #263c71; font: 600 24px/1 'Playfair Display', Georgia, serif; }
 .hero-stat span { color: #74809a; font-size: 10px; }
@@ -337,13 +340,10 @@ body { background: #eaf0ff; color: var(--ink); }
 .achievement-fact > span { color: #6c9a89; font: 8px var(--mono); letter-spacing: .08em; }
 .achievement-fact h3 { margin: 12px 0 7px; color: #304267; font: 500 19px/1.35 'Playfair Display', Georgia, serif; }
 .achievement-fact p { margin: 0; color: #71809b; font-size: 10px; line-height: 1.7; }
-.athletics-strip { grid-template-columns: 180px 1fr auto; border: 1px solid #dbe3f2; border-radius: 18px; background: #dfe8fa; }
-.athletics-number { color: #2d416c; font: 500 38px/1 'Playfair Display', Georgia, serif; }
-.athletics-number span { color: #6380ca; }
+.athletics-strip { grid-template-columns: 1fr; border: 1px solid #dbe3f2; border-radius: 18px; background: #dfe8fa; }
 .athletics-copy > span { color: #6680c2; }
 .athletics-copy h3 { color: #304267; font: 600 18px 'Playfair Display', Georgia, serif; }
 .athletics-copy p { color: #6d7b97; }
-.athletics-events span { border: 1px solid #ccd8ef; border-radius: 999px; background: #f8faff; color: #596b8f; }
 
 .contact-section { padding-top: 91px; padding-bottom: 90px; }
 .contact-content h2 { color: #273858; font-size: clamp(40px, 5vw, 63px); line-height: 1.07; }
@@ -368,8 +368,7 @@ body { background: #eaf0ff; color: var(--ink); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skills-layout { grid-template-columns: 1fr; }
   .credentials-layout { grid-template-columns: 1fr; gap: 26px; }
-  .athletics-strip { grid-template-columns: 160px 1fr; }
-  .athletics-events { grid-column: 2; }
+  .athletics-strip { grid-template-columns: 1fr; }
   .site-header { padding-inline: 24px; }
   .intro-content { gap: 38px; }
   .experience-item { grid-template-columns: 33px 1fr minmax(200px, .9fr); }
@@ -400,7 +399,6 @@ body { background: #eaf0ff; color: var(--ink); }
   .hero-portrait-wrap { width: min(76%, 305px); height: 317px; border-width: 6px; border-radius: 48% 48% 25px 25px; }
   .hero-float-tag { padding: 9px 12px; font-size: 9px; }
   .hero-float-tag-top { top: 51px; left: 0; }
-  .hero-float-tag-bottom { right: 0; bottom: 35px; }
   .hero-cloud-back { top: 5px; right: -7px; width: 130px; }
   .hero-cloud-front { bottom: 6px; left: -15px; width: 105px; }
   .hero-stats { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
@@ -466,11 +464,7 @@ body { background: #eaf0ff; color: var(--ink); }
   .achievement-fact { padding: 17px; }
   .achievement-image-wrap { aspect-ratio: 16 / 11; }
   .achievement-card h3 { padding: 14px 16px 16px; font-size: 18px; }
-  .athletics-strip { grid-template-columns: auto 1fr; gap: 10px 12px; margin-top: 23px; padding: 15px; border-radius: 15px; }
-  .athletics-number { grid-column: 1; grid-row: 1; font-size: 29px; }
-  .athletics-copy { grid-column: 1 / -1; grid-row: 2; }
-  .athletics-events { grid-column: 2; grid-row: 1; justify-self: end; gap: 5px; }
-  .athletics-events span { padding: 6px 8px; font-size: 8px; }
+  .athletics-strip { grid-template-columns: 1fr; gap: 10px; margin-top: 23px; padding: 15px; border-radius: 15px; }
   .contact-section { padding-top: 71px; padding-bottom: 68px; }
   .contact-content { grid-template-columns: 1fr; gap: 26px; margin-top: 28px; }
   .contact-content h2 { font-size: 42px; }

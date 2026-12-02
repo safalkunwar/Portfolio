@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { profile } from '../content/portfolio';
 import SkillsMapLoader from '../components/SkillsMapLoader';
@@ -105,9 +105,11 @@ function useHighlightTiming(): HighlightStyle {
 function HighlightText({
   text,
   reducedMotion,
+  inline = false,
 }: {
   text: string;
   reducedMotion: boolean;
+  inline?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isOnScreen = useInView(ref, { amount: 0.45 });
@@ -116,11 +118,37 @@ function HighlightText({
   return (
     <span
       ref={ref}
-      className={isOnScreen && !reducedMotion ? 'highlight-text highlight-text-active' : 'highlight-text'}
+      className={[
+        'highlight-text',
+        inline ? 'keyword-highlight' : '',
+        isOnScreen && !reducedMotion ? 'highlight-text-active' : '',
+      ].filter(Boolean).join(' ')}
       style={highlightTiming}
     >
       {text}
     </span>
+  );
+}
+
+const INLINE_HIGHLIGHT_PATTERN = /(?<![\p{L}\p{N}_])(36\+|2\+\s+years|CGPA\s*:?\s*\d+(?:\.\d+)?|Full-Stack Web Developer|full-stack web applications|Civil Engineering Sub-Engineer|Sub-Engineer \(Civil\)|React Native|GitHub Actions|Google Maps API|GPS\s*\/\s*Geolocation|Province-Level Hackathon Finalist|University Grants Commission|Green Technology|UK Knowledge Agent|IDP IELTS|Manus Academy|ICEF Academy|Spring Boot|Tailwind CSS|Express(?:\.js)?|Node\.js|Next\.js|AWS(?:\s+S3)?|AI\/ML|AutoCAD|PTE(?:\s+Academic)?|TypeScript|JavaScript|Python|Kotlin|Firebase|MongoDB|Docker|Leaflet|Vercel|Gandaki University|Hult Prize|cost estimation|site supervision|React|Django|MySQL|GitHub|Manus|AI|Java|PHP)(?![\p{L}\p{N}_])/giu;
+
+function InlineHighlights({
+  text,
+  reducedMotion,
+}: {
+  text: string;
+  reducedMotion: boolean;
+}) {
+  return (
+    <>
+      {text.split(INLINE_HIGHLIGHT_PATTERN).map((part, index) =>
+        index % 2 === 1 ? (
+          <HighlightText key={index} text={part} reducedMotion={reducedMotion} inline />
+        ) : (
+          <Fragment key={index}>{part}</Fragment>
+        ),
+      )}
+    </>
   );
 }
 
@@ -217,11 +245,11 @@ export default function Home() {
         Skip to content
       </a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label={`${profile.name}, home`}>
+        <a className="brand" href="#top" aria-label="Back to top">
           <span className="brand-mark">SK</span>
           <span className="brand-name">
-            {profile.name}
-            <small>Full-stack developer · Pokhara</small>
+            Portfolio
+            <small>{profile.location}</small>
           </span>
         </a>
         <button
@@ -263,11 +291,11 @@ export default function Home() {
             transition={{ duration: reduceMotion ? 0 : 0.62, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="hero-console" aria-hidden="true">
-              <span className="hero-console-host">safal@portfolio</span>
+              <span className="hero-console-host">portfolio@local</span>
               <span className="hero-console-command"><b>:~$</b> whoami</span>
               <i className="hero-console-cursor">_</i>
             </div>
-            <p className="eyebrow"><span className="eyebrow-rule" /> HELLO, I’M SAFAL</p>
+            <p className="eyebrow"><span className="eyebrow-rule" /> CIVIL · SOFTWARE · RESEARCH</p>
             <h1 id="hero-title">Safal <em data-text="Kunwar">Kunwar</em></h1>
             <p className="hero-subtitle">
               <SignalText text={profile.headline} reducedMotion={Boolean(reduceMotion)} />
@@ -279,7 +307,9 @@ export default function Home() {
               <span className="hero-divider">·</span>
               <HighlightText text="Aspiring Entrepreneur" reducedMotion={Boolean(reduceMotion)} />
             </p>
-            <p className="hero-intro">{profile.introduction}</p>
+            <p className="hero-intro">
+              <InlineHighlights text={profile.introduction} reducedMotion={Boolean(reduceMotion)} />
+            </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
                 Explore my work <Arrow />
@@ -307,18 +337,15 @@ export default function Home() {
               <img
                 className="hero-portrait"
                 src="/images/portfolio/event-speaker.jpg"
-                alt="Safal speaking at a technology event."
+                alt="Speaking at a technology event."
                 fetchPriority="high"
               />
-              <span className="hero-photo-caption">{profile.name} · {profile.location}</span>
             </div>
-            <span className="hero-float-tag hero-float-tag-bottom">400 m · 800 m athlete</span>
           </motion.aside>
           <div className="hero-stats" aria-label="Portfolio highlights">
             {[
               [profile.repositoryCount, 'GitHub repositories'],
               [String(profile.certifications.length).padStart(2, '0'), 'Credentials'],
-              ['400 / 800 m', 'Runner & athlete'],
               ['2+ yrs', 'Teaching experience'],
             ].map((item, index) => (
               <motion.article
@@ -332,7 +359,9 @@ export default function Home() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <strong>{item[0]}</strong>
+                <strong>
+                  <HighlightText text={item[0]} reducedMotion={Boolean(reduceMotion)} />
+                </strong>
                 <span>{item[1]}</span>
                 <i>0{index + 1}</i>
               </motion.article>
@@ -348,7 +377,7 @@ export default function Home() {
           <Reveal className="intro-reveal" reducedMotion={Boolean(reduceMotion)}>
           <div className="intro-content">
             <div className="about-photo-stack">
-              <img src="/images/portfolio/hackathon-talk.jpg" alt="Safal speaking at a hackathon event." loading="lazy" />
+              <img src="/images/portfolio/hackathon-talk.jpg" alt="Speaking at a hackathon event." loading="lazy" />
               <span className="about-photo-note">A moment from the stage</span>
               <Cloud className="about-cloud" />
             </div>
@@ -360,16 +389,16 @@ export default function Home() {
                 <em><SignalText text="to full-stack code." reducedMotion={Boolean(reduceMotion)} /></em>
               </h2>
               <p>
-                My engineering mindset started on real construction sites. After completing a civil
-                sub-engineering program and handling AutoCAD drafting, cost estimation, and municipal
-                site supervision, I transitioned into IT at Gandaki University. Now, instead of physical
-                infrastructure, I architect full-stack web applications and modern software tools.
+                <InlineHighlights
+                  text="My engineering mindset started on real construction sites. After completing a civil sub-engineering program and handling AutoCAD drafting, cost estimation, and municipal site supervision, I transitioned into IT at Gandaki University. Now, instead of physical infrastructure, I architect full-stack web applications and modern software tools."
+                  reducedMotion={Boolean(reduceMotion)}
+                />
               </p>
               <p>
-                Outside of development, I’ve spent 2+ years coaching local and international students
-                in English and PTE, which sharpened how I communicate complex ideas clearly. I also
-                have a strong interest in trustworthy AI. Away from the screen, I’m an avid runner and
-                athlete who loves staying active and pushing my endurance.
+                <InlineHighlights
+                  text="Outside of development, I’ve spent 2+ years coaching local and international students in English and PTE, which sharpened how I communicate complex ideas clearly. I also have a strong interest in trustworthy AI. Away from the screen, I’m an avid runner and athlete who loves staying active and pushing my endurance."
+                  reducedMotion={Boolean(reduceMotion)}
+                />
               </p>
             </div>
           </div>
@@ -380,7 +409,7 @@ export default function Home() {
               <article className="education-item">
                 <span className="education-index">0{index + 1} / EDUCATION</span>
                 <h3><HighlightText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
-                <p>{item.qualification}</p>
+                <p><InlineHighlights text={item.qualification} reducedMotion={Boolean(reduceMotion)} /></p>
                 <span className="education-status">{item.status}</span>
               </article>
               </Reveal>
@@ -409,10 +438,14 @@ export default function Home() {
               <article className="experience-item">
                 <span className="experience-number">0{index + 1}</span>
                 <div className="experience-main">
-                  <p className="experience-context">{item.context}</p>
+                  <p className="experience-context">
+                    <InlineHighlights text={item.context} reducedMotion={Boolean(reduceMotion)} />
+                  </p>
                   <h3><HighlightText text={item.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                 </div>
-                <p className="experience-description">{item.description}</p>
+                <p className="experience-description">
+                  <InlineHighlights text={item.description} reducedMotion={Boolean(reduceMotion)} />
+                </p>
                 {item.duration && <span className="experience-duration">{item.duration}</span>}
               </article>
               </Reveal>
@@ -434,7 +467,7 @@ export default function Home() {
                 <p className="research-type">{profile.research.type}</p>
               </div>
               <div className="research-copy">
-                <p>{profile.research.description}</p>
+                <p><InlineHighlights text={profile.research.description} reducedMotion={Boolean(reduceMotion)} /></p>
                 <div className="research-themes" aria-label="Research themes">
                   {profile.research.themes.map((theme, index) => (
                     <span key={theme}>
@@ -464,7 +497,7 @@ export default function Home() {
               <em><SignalText text="been building." reducedMotion={Boolean(reduceMotion)} /></em>
             </h2>
             <p>
-              I have {profile.repositoryCount} repositories on GitHub. These are a few projects I’d like to show;
+              I have <HighlightText text={profile.repositoryCount} reducedMotion={Boolean(reduceMotion)} inline /> repositories on GitHub. These are a few projects I’d like to show;
               each has a live demo or source code to explore.
             </p>
           </div>
@@ -474,12 +507,18 @@ export default function Home() {
               <article className="project-card">
                 <ProjectArtwork index={index} name={project.name} />
                 <div className="project-copy">
-                  <p className="project-category">{project.category}</p>
+                  <p className="project-category">
+                    <InlineHighlights text={project.category} reducedMotion={Boolean(reduceMotion)} />
+                  </p>
                   <h3><HighlightText text={project.name} reducedMotion={Boolean(reduceMotion)} /></h3>
-                  <p className="project-description">{project.description}</p>
+                  <p className="project-description">
+                    <InlineHighlights text={project.description} reducedMotion={Boolean(reduceMotion)} />
+                  </p>
                   <ul className="technology-list" aria-label={`${project.name} technologies`}>
                     {project.technologies.map((technology) => (
-                      <li key={technology}>{technology}</li>
+                      <li key={technology}>
+                        <HighlightText text={technology} reducedMotion={Boolean(reduceMotion)} inline />
+                      </li>
                     ))}
                   </ul>
                   <div className="project-links">
@@ -501,9 +540,9 @@ export default function Home() {
                 <li key={project.name}>
                   <div>
                     <strong>{project.name}</strong>
-                    <span>{project.description}</span>
+                    <span><InlineHighlights text={project.description} reducedMotion={Boolean(reduceMotion)} /></span>
                   </div>
-                  <small>{project.technologies}</small>
+                  <small><InlineHighlights text={project.technologies} reducedMotion={Boolean(reduceMotion)} /></small>
                   <ExternalLink href={project.url}>Repository</ExternalLink>
                 </li>
               ))}
@@ -543,11 +582,15 @@ export default function Home() {
                   <article className="skill-group">
                     <span className="skill-index">0{index + 1}</span>
                     <div>
-                      <h3>{group.category}</h3>
-                      <p className="skill-note">{group.note}</p>
+                      <h3><HighlightText text={group.category} reducedMotion={Boolean(reduceMotion)} /></h3>
+                      <p className="skill-note">
+                        <InlineHighlights text={group.note} reducedMotion={Boolean(reduceMotion)} />
+                      </p>
                       <ul>
                         {group.items.map((item) => (
-                          <li key={item}>{item}</li>
+                          <li key={item}>
+                            <HighlightText text={item} reducedMotion={Boolean(reduceMotion)} inline />
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -572,7 +615,7 @@ export default function Home() {
                 A few things<br />
                 <em><SignalText text="I’m proud of." reducedMotion={Boolean(reduceMotion)} /></em>
               </h2>
-              <p>Workshops, a speaking event, and university athletics have all been part of my path.</p>
+              <p>Workshops, research, and community projects have all shaped my path.</p>
             </div>
             <div className="certificate-list">
               {profile.certifications.map((certificate, index) => (
@@ -592,10 +635,16 @@ export default function Home() {
                     <span className="certificate-label">0{index + 1} / CREDENTIAL</span>
                     <h3><HighlightText text={certificate.title} reducedMotion={Boolean(reduceMotion)} /></h3>
                     <p>
-                      {certificate.issuer}
-                      {certificate.date ? ` · ${certificate.date}` : ''}
+                      <InlineHighlights
+                        text={`${certificate.issuer}${certificate.date ? ` · ${certificate.date}` : ''}`}
+                        reducedMotion={Boolean(reduceMotion)}
+                      />
                     </p>
-                    {certificate.detail && <p className="certificate-detail">{certificate.detail}</p>}
+                    {certificate.detail && (
+                      <p className="certificate-detail">
+                        <InlineHighlights text={certificate.detail} reducedMotion={Boolean(reduceMotion)} />
+                      </p>
+                    )}
                   </div>
                   {certificate.verificationUrl ? (
                     <ExternalLink href={certificate.verificationUrl}>View certificate</ExternalLink>
@@ -616,7 +665,7 @@ export default function Home() {
                   <img src={highlight.imageUrl} alt={highlight.imageAlt} loading="lazy" />
                   <span className="achievement-index">0{index + 1} / {highlight.label}</span>
                 </div>
-                <h3>{highlight.title}</h3>
+                <h3><HighlightText text={highlight.title} reducedMotion={Boolean(reduceMotion)} /></h3>
               </article>
               </Reveal>
             ))}
@@ -627,21 +676,17 @@ export default function Home() {
                 <article className="achievement-fact">
                   <span>0{index + 1} / MILESTONE</span>
                   <h3><HighlightText text={achievement.title} reducedMotion={Boolean(reduceMotion)} /></h3>
-                  <p>{achievement.detail}</p>
+                  <p><InlineHighlights text={achievement.detail} reducedMotion={Boolean(reduceMotion)} /></p>
                 </article>
               </Reveal>
             ))}
           </div>
           <Reveal className="athletics-reveal" reducedMotion={Boolean(reduceMotion)}>
           <article className="athletics-strip">
-            <div className="athletics-number" aria-hidden="true">400<span>/</span>800</div>
             <div className="athletics-copy">
-              <span>ATHLETICS</span>
+              <span>OUTSIDE WORK</span>
               <h3><HighlightText text={profile.athletics.title} reducedMotion={Boolean(reduceMotion)} /></h3>
-              <p>{profile.athletics.description}</p>
-            </div>
-            <div className="athletics-events" aria-label="Race events">
-              {profile.athletics.events.map((event) => <span key={event}>{event}</span>)}
+              <p><InlineHighlights text={profile.athletics.description} reducedMotion={Boolean(reduceMotion)} /></p>
             </div>
           </article>
           </Reveal>
@@ -685,7 +730,7 @@ export default function Home() {
               <figure className="interests-photo">
                 <img
                   src="/images/portfolio/mountain-hike.jpg?v=213aacd"
-                  alt="Safal standing in a snowy mountain landscape."
+                  alt="Standing in a snowy mountain landscape."
                   loading="lazy"
                 />
                 <figcaption>A day out in the mountains.</figcaption>
@@ -752,7 +797,7 @@ export default function Home() {
         <a className="brand footer-brand" href="#top">
           <span className="brand-mark">SK</span>
           <span className="brand-name">
-            {profile.name}
+            Portfolio
             <small>{profile.location}</small>
           </span>
         </a>
@@ -763,7 +808,7 @@ export default function Home() {
           Back to top ↑
         </a>
         <small>
-          © {new Date().getFullYear()} {profile.name}
+          © {new Date().getFullYear()} safal9.com.np
         </small>
       </footer>
     </div>
