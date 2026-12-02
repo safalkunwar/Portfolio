@@ -70,10 +70,6 @@ body { background: #eaf0ff; color: var(--ink); }
 .keyword-highlight {
   color: #43577a;
   font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: #9eb1dc;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .14em;
 }
 .highlight-text-active {
   animation: ink-emphasis var(--highlight-period, 18s) ease-in-out var(--highlight-delay, 0s) infinite;
@@ -89,11 +85,8 @@ body { background: #eaf0ff; color: var(--ink); }
   animation: keyword-firefly var(--highlight-period, 18s) steps(1, end) var(--highlight-delay, 0s) infinite;
 }
 @keyframes keyword-firefly {
-  0%, 34%, 43%, 100% { color: #43577a; font-weight: 500; }
+  0%, 34%, 37%, 100% { color: #43577a; font-weight: 500; }
   35%, 36% { color: #122549; font-weight: 700; }
-  37%, 38% { color: #43577a; font-weight: 500; }
-  39%, 40% { color: #071735; font-weight: 700; }
-  41%, 42% { color: #122549; font-weight: 700; }
 }
 .signal-text::before {
   position: absolute;
