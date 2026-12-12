@@ -8,7 +8,7 @@ export const profile = {
   education: [
     {
       title: 'Bachelor of Information Technology (BIT)',
-      qualification: 'Gandaki University, Nepal · CGPA 3.40',
+      qualification: 'Gandaki University, Nepal · CGPA 3.39',
       status: 'Completed 2026',
     },
     {
@@ -24,6 +24,10 @@ export const profile = {
       duration: '3+ months',
       description:
         'Conducted a critical review of trustworthy AI in medical diagnostics, evaluating model reliability, clinical limitations, and responsible deployment frameworks. Authored research and technical documentation on safety and transparency in AI-assisted medical decisions.',
+      documentUrl: '/research/trustworthy-ai-internship-report.pdf',
+      documentLabel: 'Read the internship report',
+      documentNote:
+        'Public copy; student number and unfinished approval pages omitted.',
     },
     {
       title: 'PTE & English Language Instructor',
@@ -46,6 +50,9 @@ export const profile = {
     description:
       'An independent narrative literature review examining trust, reliability, failure modes, and responsible deployment of artificial intelligence in healthcare. This study was conducted separately from my Xten internship and coursework.',
     themes: ['Trust', 'Reliability', 'Responsible AI'],
+    documentUrl: '/research/trustworthy-ai-research-manuscript.pdf',
+    documentLabel: 'Read the working manuscript',
+    documentNote: 'Working manuscript · not published.',
   },
   certifications: [
     {

@@ -221,6 +221,11 @@ body { background: #eaf0ff; color: var(--ink); }
 .experience-number { color: #5674bf; font: 10px var(--mono); }
 .experience-main h3 { color: #283a60; font: 600 20px 'Playfair Display', Georgia, serif; }
 .experience-description, .experience-duration { color: #71809d; font-size: 11px; line-height: 1.8; }
+.experience-document { display: grid; grid-column: 3; gap: 5px; justify-self: start; margin-top: -12px; }
+.experience-document a, .research-document-link { display: inline-flex; width: fit-content; align-items: center; gap: 8px; color: #3657a8; font: 500 10px var(--mono); text-decoration: none; transition: color .18s ease, transform .18s ease; }
+.experience-document a:hover, .research-document-link:hover { color: #1e3d8a; transform: translateX(2px); }
+.experience-document a svg, .research-document-link svg { width: 13px; height: 13px; }
+.experience-document > span { max-width: 360px; color: #8792a8; font-size: 9px; line-height: 1.6; }
 
 .research-section { position: relative; overflow: hidden; border-block: 1px solid #d9e2f5; background: #dfe8fb; color: #263758; }
 .research-section::after { position: absolute; top: -115px; right: -100px; width: 370px; height: 260px; border-radius: 50%; background: #fff8; filter: blur(2px); content: ''; }
@@ -236,6 +241,9 @@ body { background: #eaf0ff; color: var(--ink); }
 .research-themes span { border: 1px solid #bdcce8; border-radius: 999px; background: #f4f7ff; color: #42557a; }
 .research-themes i { color: #5472c3; }
 .research-footnote { color: #6f7f9e; }
+.research-document-link { margin-top: 24px; padding: 11px 14px; border: 1px solid #c6d2ed; border-radius: 10px; background: #f7f9ff; color: #294891; box-shadow: 0 5px 16px #4057830b; font: 500 10px 'DM Sans', sans-serif; }
+.research-document-link:hover { border-color: #9eb2e1; background: #fff; }
+.research-footnote { margin-top: 14px; }
 
 .work-section { padding-top: 100px; padding-bottom: 104px; }
 .work-heading { margin-bottom: 39px; }
@@ -423,6 +431,7 @@ body { background: #eaf0ff; color: var(--ink); }
   .experience-number { grid-row: 1 / span 2; }
   .experience-description { grid-column: 2; font-size: 11px; }
   .experience-duration { grid-column: 2; margin: 0; font-size: 10px; }
+  .experience-document { grid-column: 2; margin-top: -2px; }
   .research-inner { padding-top: 61px; padding-bottom: 65px; }
   .research-layout { grid-template-columns: 1fr; gap: 15px; margin-top: 32px; }
   .research-title-block h2 { font-size: 43px; }

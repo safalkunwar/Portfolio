@@ -447,6 +447,14 @@ export default function Home() {
                   <InlineHighlights text={item.description} reducedMotion={Boolean(reduceMotion)} />
                 </p>
                 {item.duration && <span className="experience-duration">{item.duration}</span>}
+                {item.documentUrl && (
+                  <div className="experience-document">
+                    <a href={item.documentUrl} target="_blank" rel="noreferrer">
+                      {item.documentLabel ?? 'Read document'} <Arrow diagonal />
+                    </a>
+                    {item.documentNote && <span>{item.documentNote}</span>}
+                  </div>
+                )}
               </article>
               </Reveal>
             ))}
@@ -476,8 +484,16 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
+                <a
+                  className="research-document-link"
+                  href={profile.research.documentUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {profile.research.documentLabel} <Arrow diagonal />
+                </a>
                 <p className="research-footnote">
-                  This is a review of published research, not a clinical experiment.
+                  {profile.research.documentNote} This is a review of existing research, not a clinical experiment.
                 </p>
               </div>
             </div>
