@@ -68,19 +68,23 @@ function SignalText({
   const highlightTiming = useHighlightTiming();
 
   return (
-    <span
-      ref={ref}
-      className={[
-        'signal-text',
-        'highlight-text',
-        isInView && !reducedMotion ? 'signal-text-active' : '',
-        isOnScreen && !reducedMotion ? 'highlight-text-active' : '',
-      ].filter(Boolean).join(' ')}
-      data-signal={text}
-      style={highlightTiming}
-    >
-      {text}
-    </span>
+    <>
+      <span className="visually-hidden">{text}</span>
+      <span
+        ref={ref}
+        aria-hidden="true"
+        className={[
+          'signal-text',
+          'highlight-text',
+          isInView && !reducedMotion ? 'signal-text-active' : '',
+          isOnScreen && !reducedMotion ? 'highlight-text-active' : '',
+        ].filter(Boolean).join(' ')}
+        data-signal={text}
+        style={highlightTiming}
+      >
+        {text}
+      </span>
+    </>
   );
 }
 
@@ -116,17 +120,21 @@ function HighlightText({
   const highlightTiming = useHighlightTiming();
 
   return (
-    <span
-      ref={ref}
-      className={[
-        'highlight-text',
-        inline ? 'keyword-highlight' : '',
-        isOnScreen && !reducedMotion ? 'highlight-text-active' : '',
-      ].filter(Boolean).join(' ')}
-      style={highlightTiming}
-    >
-      {text}
-    </span>
+    <>
+      <span className="visually-hidden">{text}</span>
+      <span
+        ref={ref}
+        aria-hidden="true"
+        className={[
+          'highlight-text',
+          inline ? 'keyword-highlight' : '',
+          isOnScreen && !reducedMotion ? 'highlight-text-active' : '',
+        ].filter(Boolean).join(' ')}
+        style={highlightTiming}
+      >
+        {text}
+      </span>
+    </>
   );
 }
 
@@ -296,7 +304,12 @@ export default function Home() {
               <i className="hero-console-cursor">_</i>
             </div>
             <p className="eyebrow"><span className="eyebrow-rule" /> CIVIL · SOFTWARE · RESEARCH</p>
-            <h1 id="hero-title">Safal <em data-text="Kunwar">Kunwar</em></h1>
+            <h1 id="hero-title">
+              <span className="visually-hidden">Safal Kunwar</span>
+              <span aria-hidden="true">
+                Safal <em data-text="Kunwar">Kunwar</em>
+              </span>
+            </h1>
             <p className="hero-subtitle">
               <SignalText text={profile.headline} reducedMotion={Boolean(reduceMotion)} />
             </p>
