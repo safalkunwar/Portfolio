@@ -338,13 +338,19 @@ export default function Home() {
 
           <motion.aside
             className="hero-visual"
-            aria-label="Portrait and profile highlights"
+            aria-label="Portrait and professional highlights"
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.66, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Cloud className="hero-cloud hero-cloud-back" />
-            <Cloud className="hero-cloud hero-cloud-front" />
+            <div className="hero-info-card hero-info-card-research">
+              <span>RESEARCH FOCUS</span>
+              <strong>Trustworthy AI</strong>
+            </div>
+            <div className="hero-info-card hero-info-card-credential">
+              <span>UK CREDENTIAL</span>
+              <strong>Knowledge Agent</strong>
+            </div>
             <span className="hero-float-tag hero-float-tag-top">Curious by nature</span>
             <div className="hero-portrait-wrap">
               <img
