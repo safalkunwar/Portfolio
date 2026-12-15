@@ -655,7 +655,7 @@ export default function Home() {
             <div className="certificate-list">
               {profile.certifications.map((certificate, index) => (
                 <Reveal className="certificate-reveal" key={certificate.title} delay={index * 0.06} reducedMotion={Boolean(reduceMotion)}>
-                <article className="certificate-item">
+                <article className={`certificate-item${certificate.title === 'Qualified UK Knowledge Agent' ? ' certificate-item-uk-agent' : ''}`}>
                   {certificate.imageUrl ? (
                     <img
                       className="certificate-image"

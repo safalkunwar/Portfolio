@@ -337,6 +337,8 @@ body { background: #eaf0ff; color: var(--ink); }
 .certificate-list { border-color: #d3ddef; }
 .certificate-item { border-color: #d3ddef; }
 .certificate-image, .certificate-mark { border: 1px solid #e0e6f3; border-radius: 11px; background: #fff; }
+.certificate-item-uk-agent { grid-template-columns: 96px minmax(0, 1fr) auto; }
+.certificate-item-uk-agent .certificate-image { width: 88px; height: 88px; padding: 4px; object-fit: contain; }
 .certificate-mark { color: #5472c3; }
 .certificate-label { color: #6d7fac; }
 .certificate-item h3 { color: #2d3f66; font: 600 17px 'Playfair Display', Georgia, serif; }
@@ -474,6 +476,8 @@ body { background: #eaf0ff; color: var(--ink); }
   .credentials-heading h2 { font-size: 39px; }
   .certificate-item { grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding: 14px 0; }
   .certificate-image, .certificate-mark { width: 54px; height: 54px; }
+  .certificate-item-uk-agent { grid-template-columns: 68px minmax(0, 1fr); }
+  .certificate-item-uk-agent .certificate-image { width: 64px; height: 64px; }
   .certificate-item h3 { font-size: 14px; }
   .certificate-item p { font-size: 9px; }
   .certificate-item > a, .certificate-type { grid-column: 2; justify-self: start; margin-top: -2px; text-align: left; }
